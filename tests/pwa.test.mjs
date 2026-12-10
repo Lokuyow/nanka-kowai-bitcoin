@@ -122,7 +122,7 @@ test('PWA: スマホでサイト内リンクを押すと HTML の通信なしで
     requests.length = 0;
     await page.locator('#story-price a').tap();
     await page.waitForURL(server.base + 'price/', { waitUntil: 'load' });
-    await page.getByRole('link', { name: '次の話', exact: true }).tap();
+    await page.getByRole('link', { name: /^次の話：/ }).tap();
     await page.waitForURL(server.base + 'satoshi/', { waitUntil: 'load' });
     await page.locator('.tabbar .idx').tap();
     await page.waitForURL(server.base + '#story-satoshi', { waitUntil: 'load' });

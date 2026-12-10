@@ -11,27 +11,30 @@
   </svg>
 {/snippet}
 
-{#snippet destination(target)}
+<!-- 読み上げ名には画面に見えている文字（話の名前・位置）を含める。音声操作で「価格をクリック」と言っても押せるようにする。 -->
+{#snippet destination(target, label)}
+  <span class="sr-only" data-i18n>{label}</span>
   <ArticleIcon slug={target.slug} />
-  <span class="nav-title" id={'nav-title-' + target.slug} data-i18n>{target.navTitle}</span>
+  <span class="nav-title" data-i18n>{target.navTitle}</span>
 {/snippet}
 
 <nav class="tabbar" aria-label="記事の移動" data-i18n-label>
   {#if previous}
-    <a class="tb" href={articlePath(previous.slug)} aria-label="前の話" aria-describedby={'nav-title-' + previous.slug} data-i18n-label>
+    <a class="tb" href={articlePath(previous.slug)}>
       {@render symbol('M15 6l-6 6 6 6')}
-      {@render destination(previous)}
+      {@render destination(previous, '前の話：')}
     </a>
   {:else}
     <span class="tb off" aria-hidden="true">{@render symbol('M15 6l-6 6 6 6')}</span>
   {/if}
-  <a class="tb idx" href={BASE_PATH + '#story-' + article.slug} aria-label="一覧" aria-describedby="article-position" data-i18n-label>
+  <a class="tb idx" href={BASE_PATH + '#story-' + article.slug}>
     {@render symbol('M8 6h11M8 12h11M8 18h11M4 6h.01M4 12h.01M4 18h.01')}
-    <span class="pos" id="article-position">{article.number} / {total}</span>
+    <span class="sr-only" data-i18n>一覧：</span>
+    <span class="pos">{article.number} / {total}</span>
   </a>
   {#if next}
-    <a class="tb" href={articlePath(next.slug)} aria-label="次の話" aria-describedby={'nav-title-' + next.slug} data-i18n-label>
-      {@render destination(next)}
+    <a class="tb" href={articlePath(next.slug)}>
+      {@render destination(next, '次の話：')}
       {@render symbol('M9 6l6 6-6 6')}
     </a>
   {:else}

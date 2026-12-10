@@ -150,3 +150,28 @@ test('英語版（/en/）は英語の OGP と、日本語版への相互リン�
     assert.ok(ja.includes(`<link rel="alternate" hreflang="en" href="${url}"`), `${route}: hreflang en`);
   }
 });
+
+test('英語版（/en/）は JS なしでも本文が英語で、サイト内リンクも英語版を指す', async () => {
+  const routes = ['', ...UNITS.map(({ slug }) => slug + '/')];
+  for (const route of routes) {
+    const html = await read(`en/${route}index.html`);
+    const body = html.slice(html.indexOf('<body'));
+    // 訳す対象の要素（data-i18n / data-i18n-html）の中身と、data-i18n-label の読み上げ名に日本語が残っていないこと。
+    // 原文は data-i18n-orig 属性に入るので、属性を除いた要素の中身だけを見る。
+    const residue = [];
+    for (const m of body.matchAll(/<([a-z][\w-]*)[^>]*\sdata-i18n(?:-html)?(?=[\s=>])[^>]*>([\s\S]*?)<\/\1>/g)) {
+      const text = m[2].replace(/<[^>]*>/g, '');
+      if (/[぀-ヿ]/.test(text)) residue.push(text.trim().slice(0, 40));
+    }
+    for (const m of body.matchAll(/<[^>]*\sdata-i18n-label[^>]*>/g)) {
+      const label = m[0].match(/\s(?:aria-label|alt)="([^"]*)"/)?.[1] ?? '';
+      if (/[぀-ヿ]/.test(label)) residue.push(label.slice(0, 40));
+    }
+    assert.deepEqual(residue, [], `en/${route}: 日本語が残っている`);
+
+    const japaneseLinks = [...body.matchAll(/<a\s[^>]*href="([^"]*)"/g)]
+      .map((m) => m[1])
+      .filter((href) => href.startsWith(BASE_PATH) && !href.startsWith(BASE_PATH + 'en/') && !/\.\w+$/.test(href.split(/[?#]/)[0]));
+    assert.deepEqual(japaneseLinks, [], `en/${route}: 日本語版へのリンクが残っている`);
+  }
+});

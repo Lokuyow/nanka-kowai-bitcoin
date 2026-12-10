@@ -1,9 +1,9 @@
 (function(){
+  // 2つとも、実際の値動きの形を参考にした架空のチャート。実際の年と取り違えないよう、目盛りは何番目の場面かだけを出す。
   var ROUNDS = [
     {
-      name: '第1戦: チューリップ（1630年代）', color: '#d33', unit: 'ギルダー',
-      nameEn: 'Round 1: Tulips (1630s)',
-      yearsEn: ['1634', 'Autumn 1634', '1635', 'Winter 1635', '1636', 'Winter 1636', 'Jan 1637', 'Feb 1637', 'Spring 1637', 'Afterwards'],
+      name: '第1戦: チューリップ', color: '#d33', unit: 'ギルダー',
+      nameEn: 'Round 1: Tulips',
       msgsEn: [
         'Bulbs are starting to get talked about a little.',
         'Prices are creeping up.',
@@ -17,7 +17,6 @@
         'The mania is over. A bulb is just a bulb again.'
       ],
       prices: [2, 3, 8, 30, 80, 100, 60, 8, 0.5, 0.2],
-      years: ['1634年', '1634年 秋', '1635年', '1635年 冬', '1636年', '1636年 冬', '1637年 1月', '1637年 2月', '1637年 春', 'その後'],
       msgs: [
         '球根が少し話題になり始めた。',
         '値段がじわじわ上がっている。',
@@ -42,9 +41,8 @@
       }
     },
     {
-      name: '第2戦: ビットコイン（2009年〜）', color: '#c97988', unit: '円（イメージ）',
-      nameEn: 'Round 2: Bitcoin (2009-)',
-      yearsEn: ['2011', '2013', '2015', '2017', '2018', '2020', '2021', '2022', '2023', '2024', '2025', '2026'],
+      name: '第2戦: ビットコイン', color: '#c97988', unit: '円（イメージ）',
+      nameEn: 'Round 2: Bitcoin',
       msgsEn: [
         'Still something like an experiment. Few people know of it.',
         'The first big wave arrived.',
@@ -57,10 +55,9 @@
         'Still, the network never stopped, and the price came back.',
         'Back around all-time highs again.',
         'The waves continue even now.',
-        'The waves that began 17 years ago have not ended yet.'
+        'It has ridden out wave after wave, and it is not over yet.'
       ],
       prices: [1, 4, 2, 10, 2, 8, 20, 6, 16, 40, 22, 55],
-      years: ['2011年', '2013年', '2015年', '2017年', '2018年', '2020年', '2021年', '2022年', '2023年', '2024年', '2025年', '2026年'],
       msgs: [
         'まだ実験のような存在。知っている人は少ない。',
         '初めての大きな波が来た。',
@@ -73,7 +70,7 @@
         'それでもネットワークは止まらず、価格は戻してきた。',
         'また過去最高のあたりへ。',
         '波は今も続いている。',
-        '17年続いた波はまだ終わっていない。'
+        'いくつもの波を越えて、まだ終わっていない。'
       ],
       endMsg: function(profit, held){
         if (profit >= 0) return '暴落のたびに「終わった」と言われても、戻ってきた。チューリップとの違いはこの「戻ってくる」が何度も起きたこと。';
@@ -137,7 +134,8 @@
     pathEl.setAttribute('stroke', r.color);
     dotEl.setAttribute('cx', P[idx][0]); dotEl.setAttribute('cy', P[idx][1]);
     dotEl.setAttribute('stroke', r.color);
-    yearEl.textContent = L(r.years[idx], r.yearsEn[idx]);
+    var step = (idx + 1) + ' / ' + r.prices.length;
+    yearEl.textContent = L('場面 ' + step, 'Scene ' + step);
     priceEl.textContent = L('価格 ' + r.prices[idx], 'Price ' + r.prices[idx]);
     assetsEl.textContent = Math.round(assets()).toLocaleString('ja-JP');
     holdEl.textContent = units > 0 ? L('持ち分: 保有中（資産は価格で上下する）', 'Holding: invested (assets move with the price)') : L('持ち分: 現金のみ', 'Holding: cash only');
@@ -147,7 +145,7 @@
     buyBtn.disabled = over || units > 0;
     sellBtn.disabled = over || units <= 0;
     nextBtn.disabled = over;
-    svgEl.setAttribute('aria-label', L('価格のグラフ（' + r.years[idx] + '・価格 ' + r.prices[idx] + '）', 'Price chart (' + r.yearsEn[idx] + ', Price ' + r.prices[idx] + ')'));
+    svgEl.setAttribute('aria-label', L('価格のグラフ（場面 ' + step + '・価格 ' + r.prices[idx] + '）', 'Price chart (scene ' + step + ', price ' + r.prices[idx] + ')'));
   }
   function startRound(n){
     round = n; idx = 0; cash = 1000; units = 0; over = false;

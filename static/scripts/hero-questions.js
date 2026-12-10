@@ -9,13 +9,15 @@
     { slug: 'ceo', ja: 'ビットコインってどこの会社がやってるの？', en: "So which company runs Bitcoin?" },
     { slug: 'price', ja: 'ビットコインの値段って誰かが決めてるんでしょ？', en: "Someone sets Bitcoin's price, right?" }
   ];
-  const base = box.getAttribute('href').replace(/[^/]+\/$/, '');
+  // 英語版（/en/）のリンクにも対応するため、言語の部分を除いたサイトのルートを基準にする。
+  const base = box.getAttribute('href').replace(/(?:en\/)?[^/]+\/$/, '');
   let index = 0;
 
   function render() {
     const q = questions[index];
-    text.textContent = document.documentElement.lang === 'en' ? q.en : q.ja;
-    box.setAttribute('href', base + q.slug + '/');
+    const en = document.documentElement.lang === 'en';
+    text.textContent = en ? q.en : q.ja;
+    box.setAttribute('href', base + (en ? 'en/' : '') + q.slug + '/');
   }
 
   render();
