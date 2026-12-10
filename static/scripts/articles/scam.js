@@ -85,8 +85,8 @@ var card = document.getElementById('swapCard');
     qBtns.hidden = true;
     qMsg.textContent = score === 5 ? L('全問正解！', 'Perfect score!') : L('5問中 ' + score + '問 正解', score + ' out of 5 correct');
     qFeed.textContent = score === 5 ? L('見分ける目、ばっちり。その目があれば「ビットコイン詐欺」の見出しにも惑わされない。', 'Sharp eyes. With eyes like that, a "Bitcoin scam" headline won\'t fool you.')
-      : score >= 3 ? L('怪しい文句の見分けはだいたい付いている。「保証」「絶対」「今だけ」が出たら一歩引くのが合言葉。', 'You mostly have the knack. When "guaranteed", "absolutely" or "now only" shows up, step back — that\'s the rule.')
-      : L('「保証します」「絶対儲かる」「今だけ」は危険信号。引っかかる前に、一歩引いて確かめよう。', '"Guaranteed", "can\'t lose" and "now only" are danger signs. Before you bite, step back and check.');
+      : score >= 3 ? L('怪しい文句の見分けはだいたい付いている。「保証」「絶対」「今だけ」が出たら一歩引くのが合言葉。', 'You mostly have the knack. When "guaranteed", "absolutely" or "limited time only" shows up, step back — that\'s the rule.')
+      : L('「保証します」「絶対儲かる」「今だけ」は危険信号。引っかかる前に、一歩引いて確かめよう。', '"Guaranteed", "can\'t lose" and "limited time only" are danger signs. Before you bite, step back and check.');
     qScore.innerHTML = '';
     qNext.textContent = L('もう一度あそぶ', 'Play again');
     qNext.hidden = false;

@@ -11,7 +11,7 @@
     scroll-padding-top:88px;
   }
 *{box-sizing:border-box}
-button,a:is(.action-primary,.tipb,.tb,.share-x){
+button,a:is(.action-primary,.tipb,.tb){
     -webkit-user-select:none;
     user-select:none;
   }

@@ -9,6 +9,8 @@
       : { title, url };
   }
 
+  let hideTimer;
+
   async function copy(value, note) {
     try {
       await navigator.clipboard.writeText(value);
@@ -26,7 +28,9 @@
       }
     }
     note.hidden = false;
-    setTimeout(() => { note.hidden = true; }, 2500);
+    // 続けて押したときに、前回のタイマーで新しい表示が早く消えないようにする
+    clearTimeout(hideTimer);
+    hideTimer = setTimeout(() => { note.hidden = true; }, 2500);
   }
 
   // 端末の共有機能（Web Share）があるときだけ共有ボタンを出す。

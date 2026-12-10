@@ -94,7 +94,7 @@
         var pctRaw = fee / a * 100;
         var pctLabel = pctRaw < 0.1 ? '0.1%未満' : (pctRaw < 1 ? pctRaw.toFixed(1) : Math.round(pctRaw)) + '%';
         var pctLabelEn = pctRaw < 0.1 ? 'less than 0.1%' : 'about ' + (pctRaw < 1 ? pctRaw.toFixed(1) : Math.round(pctRaw)) + '%';
-        msg = L('手数料は予算の' + pctLabel + '。金額が小さいほど、固定料金の重さが目立ってくる。', 'The fee is ' + pctLabelEn + ' of the total. The smaller the amount, the heavier the fixed charge feels.');
+        msg = L('手数料は予算の' + pctLabel + '。金額が小さいほど、固定料金の重さが目立ってくる。', 'The fee is ' + pctLabelEn + ' of the budget. The smaller the amount, the heavier the fixed charge feels.');
         if (pctRaw <= 2) msg += L('大きな額なら割合は小さくなる。でも、それはネットワークの手数料が下がったからではない。', ' With a large amount the share shrinks — but not because the network fee went down.');
       }
     } else if (fee >= a) {
@@ -184,7 +184,7 @@
       'about ' + fmtBtc(sats) + ' BTC<span class="livefee-detail">(' + sats.toLocaleString('en-US') + ' sats, ' + rateTxt + ' sat/vB)</span>');
     srcEl.textContent = L(
       'いまの実データ（' + state.source + '）をもとに、普通の送金1回を約140 vBとして計算している。',
-      'Calculated from live data (' + state.source + '), for a typical transfer of about 140 vB');
+      'Calculated from live data (' + state.source + '), for a typical transfer of about 140 vB.');
     line.hidden = false;
     srcEl.hidden = false;
     var m1 = L('※1', '*1'), m2 = L('※2', '*2');

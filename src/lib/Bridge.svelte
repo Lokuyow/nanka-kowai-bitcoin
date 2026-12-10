@@ -61,7 +61,7 @@
   <p class="bridge">
     <span data-i18n>内側の仕組みを知りたくなったら</span>
     {#if lesson}
-      <a href={url + '?s=' + lessonId} data-i18n data-i18n-en={'Touch & Learn Bitcoin: ' + lesson.en}>さわってわかるビットコイン「{lesson.ja}」</a>
+      <a href={url + '?s=' + lessonId} data-i18n data-i18n-en={'Sawatte Wakaru Bitcoin: ' + lesson.en}>さわってわかるビットコイン「{lesson.ja}」</a>
     {:else}
       <a href={url} data-i18n>さわってわかるビットコイン</a>
     {/if}

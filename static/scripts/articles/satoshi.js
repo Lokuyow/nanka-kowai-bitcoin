@@ -1,4 +1,5 @@
-var wedge = document.getElementById('wedge');
+(function(){
+  var wedge = document.getElementById('wedge');
   var lines = document.getElementById('sliceLines');
   var share = document.getElementById('cakeShare');
   var cx = 110, cy = 110, r = 96;
@@ -39,8 +40,8 @@ var wedge = document.getElementById('wedge');
   });
   document.addEventListener('langchange', function(){ draw(curStep); });
   draw(2);
+})();
 
-;
 (function(){
   var range = document.getElementById('yenRange');
   var lbl = document.getElementById('yenLbl');

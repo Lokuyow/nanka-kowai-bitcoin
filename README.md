@@ -39,7 +39,7 @@ GitHub Actions は PR と `main` への push でテストを実行し、`main` �
 
 ## PWA
 
-ビルド時に、ページと表示用の JS・CSS・画像などに内容のハッシュを付けたファイルを生成します。Service Worker（`build/sw.js`）が有効になると、サイト内のリンクから開くページは事前キャッシュから表示します。URL を直接開いたときやブラウザーが再読み込みを通知したときはネットワークで HTML を再検証し、通信できないときは事前キャッシュに切り替えます。Workbox は同じハッシュのファイルを再利用し、更新時に変更・追加されたファイルだけを取得します。PWA の動作確認には `npm run build` のあとに `npm run preview` を使ってください。
+ビルド時に、ページと表示用の JS・CSS・画像などに内容のハッシュを付けたファイルを生成します。Service Worker（`build/sw.js`）が有効になると、サイト内のリンクから開くページは事前キャッシュから表示します。URL を直接開いたときやブラウザーが再読み込みを通知したときはネットワークで HTML を再検証し、通信できないときは事前キャッシュに切り替えます。Workbox は同じハッシュのファイルを再利用し、更新時に変更・追加されたファイルだけを取得します。`npm run preview` は `build/` ではなく SvelteKit の中間出力を配信するため、Service Worker は登録されません。PWA の動作確認は、`npm run build` のあとに `build/` を `/nanka-kowai-bitcoin/` 配下で配信する静的サーバーで行ってください（テストでは `tests/helpers.mjs` の `startServer` がこの形で配信します）。
 
 ## ライセンス
 

@@ -42,7 +42,16 @@ test('英語辞書に未使用キーがない', async () => {
     parts.push(await readFile(path.join(BUILD_DIR, rel), 'utf8'));
   }
   const corpus = parts.join('\n');
-  const unused = Object.keys(dict).filter((key) => !corpus.includes(key));
+  // 「テキストをコピー」のように、より長いキー（「テキストをコピーしました」）の一部としてしか
+  // 現れないキーも未使用とみなす。長いキーの出現を取り除いてから探す。
+  const keys = Object.keys(dict);
+  const unused = keys.filter((key) => {
+    let text = corpus;
+    for (const other of keys) {
+      if (other.length > key.length && other.includes(key)) text = text.split(other).join('');
+    }
+    return !text.includes(key);
+  });
   assert.deepEqual(unused, [], `未使用の辞書キーがあります: ${unused.join(' / ')}`);
 });
 

@@ -25,8 +25,14 @@
     attributeFilter: ['lang']
   });
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // 読んでいる途中やクリックの直前にリンク先が変わらないよう、ホバー中とフォーカス中は止める
+  let paused = false;
+  box.addEventListener('mouseenter', () => { paused = true; });
+  box.addEventListener('mouseleave', () => { paused = false; });
+  box.addEventListener('focusin', () => { paused = true; });
+  box.addEventListener('focusout', () => { paused = false; });
   setInterval(() => {
-    if (document.hidden) return;
+    if (document.hidden || paused) return;
     index = (index + 1) % questions.length;
     box.classList.add('swap');
     setTimeout(() => {
