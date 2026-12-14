@@ -8,9 +8,11 @@
   import PageHead from './PageHead.svelte';
   import Share from './Share.svelte';
   import SiteHeader from './SiteHeader.svelte';
+  import { homeStructuredData } from './structured-data.js';
 
   let { lang = 'ja' } = $props();
   const SHOWN = 3;
+  let jsonLd = $derived(homeStructuredData(lang));
 </script>
 
 {#snippet story(article)}
@@ -28,7 +30,7 @@
   </li>
 {/snippet}
 
-<PageHead title={HOME.title} description={HOME.description} shareEn={HOME.shareEn} path="" {lang} shareType="website" />
+<PageHead title={HOME.title} description={HOME.description} shareEn={HOME.shareEn} path="" {lang} shareType="website" {jsonLd} />
 
 <svelte:head>
   <link rel="stylesheet" href={BASE_PATH + 'styles/content.css'} />

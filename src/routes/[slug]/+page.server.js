@@ -28,9 +28,16 @@ export function load({ params }) {
       `<div class="story-art" aria-hidden="true">${renderScene(id)}</div>`
     );
 
+  const answerMatch = source.match(/<div class="answer"[^>]*>([\s\S]*?)<\/div>/);
+  const answerHtml = answerMatch ? answerMatch[1].trim() : null;
+  const bySlug = new Map(ARTICLES.map((item) => [item.slug, item]));
+  const related = (article.related ?? []).map((slug) => bySlug.get(slug)).filter(Boolean);
+
   return {
     article,
     body,
+    answerHtml,
+    related,
     previous: ARTICLES[index - 1],
     next: ARTICLES[index + 1]
   };

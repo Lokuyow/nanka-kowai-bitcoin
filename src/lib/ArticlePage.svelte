@@ -1,19 +1,24 @@
 <script>
+  import ArticleIcon from './ArticleIcon.svelte';
   import ArticleNav from './ArticleNav.svelte';
   import ArticleToc from './ArticleToc.svelte';
   import Bridge from './Bridge.svelte';
+  import ChevronRight from './ChevronRight.svelte';
   import LayerLabel from './LayerLabel.svelte';
   import PageHead from './PageHead.svelte';
   import Share from './Share.svelte';
   import SiteHeader from './SiteHeader.svelte';
   import { ARTICLES, BASE_PATH, LAYERS, articlePath, siteUrl } from './site.js';
+  import { articleStructuredData } from './structured-data.js';
 
   let { data, lang = 'ja' } = $props();
   let article = $derived(data.article);
   let path = $derived(article.slug + '/');
+  let layer = $derived(LAYERS[article.layer - 1]);
+  let jsonLd = $derived(articleStructuredData({ article, layer, answerHtml: data.answerHtml, lang }));
 </script>
 
-<PageHead title={article.title} description={article.description} shareEn={article.shareEn} {path} {lang} shareType="article" />
+<PageHead title={article.title} description={article.description} shareEn={article.shareEn} {path} {lang} shareType="article" section={layer.title} {jsonLd} />
 
 <svelte:head>
   <link rel="stylesheet" href={BASE_PATH + 'styles/content.css'} />
@@ -56,6 +61,22 @@
         <strong data-i18n>全話一覧に戻る</strong>
         <span aria-hidden="true">↑</span>
       </a>
+    {/if}
+    {#if data.related?.length}
+      <nav class="related-stories" aria-labelledby="related-heading">
+        <h2 id="related-heading" data-i18n>関連する疑問</h2>
+        <ul>
+          {#each data.related as item (item.slug)}
+            <li>
+              <a href={articlePath(item.slug)}>
+                <ArticleIcon slug={item.slug} />
+                <span data-i18n>{item.title}</span>
+                <ChevronRight class="arr" />
+              </a>
+            </li>
+          {/each}
+        </ul>
+      </nav>
     {/if}
   </main>
   <footer>

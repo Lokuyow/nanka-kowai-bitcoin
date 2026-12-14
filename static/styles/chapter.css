@@ -94,3 +94,14 @@ html{scroll-padding-bottom:calc(74px + env(safe-area-inset-bottom))}
 @media(min-width:1100px) and (hover:hover){
     .toc a:not([aria-current]):hover{color:var(--ink);background:color-mix(in srgb,var(--card) 92%,var(--ink))}
   }
+.related-stories{margin-top:28px}
+.related-stories h2{font-size:13px;color:var(--color-secondary);margin:0 0 8px;letter-spacing:.04em}
+.related-stories ul{list-style:none;margin:0;padding:0}
+.related-stories a{display:flex;align-items:center;gap:10px;min-height:44px;padding:12px 4px;
+    border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none;font-size:15px;line-height:1.55}
+.related-stories .unit-icon{flex:none;width:24px;height:24px}
+.related-stories a span{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.related-stories .arr{flex:none;width:16px;height:16px;color:var(--color-secondary)}
+@media(hover:hover){
+    .related-stories a:hover span{text-decoration:underline;text-underline-offset:.2em}
+  }
