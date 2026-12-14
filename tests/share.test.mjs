@@ -22,7 +22,7 @@ test('シェア: 日英の文言・X の URL・コピーするテキストが一
     const url = 'https://lokuyow.github.io/nanka-kowai-bitcoin/ban/';
     const expected = [
       {
-        title: '国が禁止したらビットコインは終わりでしょ？',
+        title: 'こわビ｜国が禁止したらビットコインは終わりでしょ？',
         url
       },
       {

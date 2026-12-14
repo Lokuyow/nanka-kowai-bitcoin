@@ -35,7 +35,7 @@ function getH1(html) {
 test('各話の title と h1 が一致する', async () => {
   for (const { slug } of UNITS) {
     const html = await read(`${slug}/index.html`);
-    assert.equal(getTitle(html), `${getH1(html)}：${SITE_TITLE}`, slug);
+    assert.equal(getTitle(html), `${getH1(html)}：${SITE_TITLE}（こわビ）`, slug);
   }
 });
 

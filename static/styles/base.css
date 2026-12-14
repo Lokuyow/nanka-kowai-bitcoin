@@ -26,6 +26,10 @@ body{margin:0;background:var(--bg);color:var(--ink);
 .brand b,.hero .t{font-family:"M PLUS 1 Code","Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;font-weight:600}
 .brand b{font-size:15px}
 .brand-icon{flex:none;width:46px;height:46px;display:block}
+/* 略称「こわビ」。アイコンの下端に重ねて、ヘッダーの高さを変えない。英語表示では出さない。 */
+.brand-mark{position:relative;flex:none;display:block}
+.brand-abbr{position:absolute;left:50%;bottom:-7px;transform:translateX(-50%);width:max-content;white-space:nowrap;padding:0 5px;border:1px solid var(--color-secondary);border-radius:999px;background:var(--color-secondary-bg);color:var(--color-secondary);font-size:10px;font-weight:700;line-height:1.4}
+:root[data-lang="en"] .brand-abbr{display:none}
 .skip-link{position:absolute;left:18px;top:10px;z-index:1;transform:translateY(-180%);
     padding:10px 14px;border-radius:10px;background:var(--btnbg);color:var(--btnfg)}
 .skip-link:focus{transform:none}
@@ -64,6 +68,7 @@ body{margin:0;background:var(--bg);color:var(--ink);
   }
 @media(max-width:520px){
     .brand{gap:8px}.brand b{font-size:clamp(11px,3.4vw,14px)}
+    .brand-abbr{font-size:9px;padding:0 4px;bottom:-6px}
     .brand-icon{width:clamp(32px,10vw,40px);height:auto}
     .head-right{gap:6px}
   }

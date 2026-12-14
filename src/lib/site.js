@@ -1,10 +1,12 @@
 export const BASE_PATH = '/nanka-kowai-bitcoin/';
 export const SITE_TITLE = "なんか よくわからんけど こわい ビットコイン";
+// 略称。日本語の <title>・共有文・ヘッダーに添えて、名前を覚えてもらう（姉妹編「さわビ」と対）。
+export const SITE_ABBR = "こわビ";
 export const SITE_URL = 'https://lokuyow.github.io' + BASE_PATH;
 
 export const HOME = {
   title: SITE_TITLE,
-  description: "ネットやSNSで見たビットコインの話、どこまで本当？ 値段や送金から、盗難や規制まで、図解で確かめる。",
+  description: "ネットやSNSで見たビットコインの話、どこまで本当？ 値段や送金から、盗難や規制まで、図解で確かめる。略して「こわビ」。",
   shareEn: { title: "I don't really get it, but it's scary: Bitcoin", text: "How much of what you read about Bitcoin online is true? Explore prices, transfers, theft, and regulation with interactive diagrams." }
 };
 

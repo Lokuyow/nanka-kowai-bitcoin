@@ -141,7 +141,7 @@ test('言語: 英語版の共有リンク（/en/）は日本語環境でも英�
     await page.locator('.lang-toggle').click();
     await page.locator('html[data-lang="ja"]').waitFor({ state: 'attached' });
     assert.equal(page.url(), server.base + 'scam/');
-    assert.equal(await page.title(), '結局ビットコインって詐欺なんじゃないの？：なんか よくわからんけど こわい ビットコイン');
+    assert.equal(await page.title(), '結局ビットコインって詐欺なんじゃないの？：なんか よくわからんけど こわい ビットコイン（こわビ）');
 
     // 英語に戻すと /en/ の URL になる。
     await page.locator('.lang-toggle').click();

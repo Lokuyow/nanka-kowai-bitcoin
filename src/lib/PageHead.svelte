@@ -1,10 +1,12 @@
 <script>
-  import { SITE_TITLE, siteUrl } from './site.js';
+  import { SITE_ABBR, SITE_TITLE, siteUrl } from './site.js';
   import dictionary from '../../static/i18n-en.js';
 
   // path を渡したページだけ共有用のメタデータを出す。英語版（/en/）は OGP も英語にする。
   let { title, description, path, shareEn, lang = 'ja', shareType } = $props();
-  let jaTitle = $derived(title === SITE_TITLE ? SITE_TITLE : title + '：' + SITE_TITLE);
+  // 日本語の <title> は末尾に略称を添える（英語版は辞書の訳で、略称を付けない）。
+  let jaSiteName = SITE_TITLE + '（' + SITE_ABBR + '）';
+  let jaTitle = $derived(title === SITE_TITLE ? jaSiteName : title + '：' + jaSiteName);
   let en = $derived(lang === 'en');
   // <title> と description は、言語切り替えで辞書と突き合わせるので辞書の訳を使う。
   let documentTitle = $derived(en ? dictionary[jaTitle] : jaTitle);
@@ -25,7 +27,7 @@
     <link rel="alternate" hreflang="en" href={siteUrl(path, 'en')} />
     <link rel="alternate" hreflang="x-default" href={siteUrl(path)} />
     <meta property="og:type" content={shareType} />
-    <meta property="og:site_name" content={en ? dictionary[SITE_TITLE] : SITE_TITLE} />
+    <meta property="og:site_name" content={en ? dictionary[SITE_TITLE] : jaSiteName} />
     <meta property="og:title" content={ogTitle} />
     {#if !isArticle}
       <meta property="og:description" content={ogDescription} />
