@@ -127,6 +127,9 @@ input[type=range]::-moz-range-thumb{box-sizing:border-box;width:28px;height:28px
     overflow:visible;stroke-linecap:round;stroke-linejoin:round}
 .scene.tall{--scene-h:200px}
 .scene.xtall{--scene-h:300px}
+.story-art{display:flex;justify-content:center;align-items:center;margin:14px 0 4px}
+.story-art .scene{--scene-h:118px;width:min(100%,256px);height:auto}
+.intro .story-art{margin:16px 0 0}
 .stamp-zone .scene{height:88px}
 .scene .dash{stroke-dasharray:4 5}
 .scene .gb{fill:var(--ghost);stroke:var(--ghost-line);stroke-width:2;vector-effect:non-scaling-stroke}

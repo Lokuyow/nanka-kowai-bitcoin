@@ -1,11 +1,12 @@
 <section class="intro">
     <h2 data-i18n>気になり始める理由</h2>
-    <p class="lede" data-i18n>ビットコインが当たり前になるとは、値札も給料も貯金もビットコインで数える社会になることだ。そこで大きく変わるのは毎日の支払い方より、貯金や借金、国のお金の集め方といった暮らしの土台かもしれない。</p>
+    <p class="lede" data-i18n>給料も貯金もビットコインの社会では、貯蓄や借金の重さが今と変わるかもしれない。</p>
+    <div class="story-art" data-scene="future-intro"></div>
   </section>
 
   <section>
     <h2 data-i18n>2つの世界で30年暮らす</h2>
-    <p class="lede" data-i18n>円の世界ではお金の量が増え、物の値段は少しずつ上がる。ビットコイン本位制の世界ではお金の量がほとんど増えない。年数を進めて、コーヒーの値段と貯金、借金の重さを比べてみよう。</p>
+    <p class="lede" data-i18n>お金が増える円の世界と、増えないビットコイン本位制を比べよう。</p>
     <div class="card">
       <div class="yrlbl"><span data-i18n>経過した年数</span><b id="yearVal">0年</b></div>
       <input type="range" id="yearRange" min="0" max="30" step="1" value="0" aria-label="経過した年数" data-i18n-label>
@@ -19,7 +20,7 @@
         <text id="lblYen" class="cup-lbl yen" x="314" text-anchor="end"></text>
         <text id="lblBtc" class="cup-lbl btc" x="314" text-anchor="end"></text>
       </svg>
-      <p class="cupcap" data-i18n>線は今の100万円分の貯金で買えるコーヒーの杯数。</p>
+      <p class="cupcap" data-i18n>線は100万円分の貯金で買えるコーヒーの杯数。</p>
       <div class="worlds">
         <div class="world yen">
           <h3 data-i18n>円の世界</h3>
@@ -39,13 +40,13 @@
         </div>
       </div>
       <p class="worldout" id="worldOut" aria-live="polite"></p>
-      <p class="hint" data-i18n>円の世界は物価が毎年2%（日本銀行の目標）上がり、本位制の世界はお金の量が増えないまま物を作る効率が毎年1.5%上がると仮定した単純な例。借金の重さは、借りた1,000万円分が今のコーヒー何杯分にあたるかで示している。</p>
+      <p class="hint" data-i18n>円は物価年2%上昇、本位制は効率年1.5%向上と仮定。借金は1,000万円分をコーヒー杯数で換算。</p>
     </div>
   </section>
 
   <section>
     <h2 data-i18n>立場ごとに見ると</h2>
-    <p class="lede" data-i18n>お金の量が増えなくなると、得をする人と困る人が入れ替わる。立場を選んでみよう。</p>
+    <p class="lede" data-i18n>立場によって、得をする人と困る人が入れ替わる。</p>
     <div class="card">
       <div class="rolepick" role="group" aria-label="立場" data-i18n-label>
         <button type="button" data-role="saver" aria-pressed="true" data-i18n>貯める人</button>
@@ -56,26 +57,26 @@
       <div class="roles" id="roles" aria-live="polite">
         <div class="role" data-role="saver">
           <div class="cols">
-            <div class="w-yen"><h3 data-i18n>円の世界</h3><p data-i18n>物価が年2%上がると、30年で貯金の買う力は半分近くになる。貯めておくだけでは目減りするので、株や不動産に回す人が増える。</p></div>
-            <div class="w-btc"><h3 data-i18n>ビットコイン本位制の世界</h3><p data-i18n>お金が薄まらないので、貯めておくだけで買う力を保ちやすい。そのかわり、値動きが落ち着くまでは短い期間で大きく上下する。</p></div>
+            <div class="w-yen"><h3 data-i18n>円の世界</h3><p data-i18n>年2%の物価上昇で30年後に購買力はほぼ半減。株や不動産へ回しやすくなる。</p></div>
+            <div class="w-btc"><h3 data-i18n>ビットコイン本位制の世界</h3><p data-i18n>お金が薄まらず買う力を保ちやすいが、落ち着くまで値動きは大きい。</p></div>
           </div>
         </div>
         <div class="role off" data-role="borrower" aria-hidden="true">
           <div class="cols">
-            <div class="w-yen"><h3 data-i18n>円の世界</h3><p data-i18n>物価や給料が上がると、同じ額の借金は相対的に軽くなる。家や事業のために借りやすい。</p></div>
-            <div class="w-btc"><h3 data-i18n>ビットコイン本位制の世界</h3><p data-i18n>物価が下がっていくと、同じ額の借金は相対的に重くなる。借りる前によく考えるようになるという見方も、新しい事業を始めにくくなるという見方もある。</p></div>
+            <div class="w-yen"><h3 data-i18n>円の世界</h3><p data-i18n>物価や給料が上がると借金は相対的に軽くなり、借りやすくなる。</p></div>
+            <div class="w-btc"><h3 data-i18n>ビットコイン本位制の世界</h3><p data-i18n>物価が下がると借金は相対的に重くなり、慎重に借りるようになる。</p></div>
           </div>
         </div>
         <div class="role off" data-role="state" aria-hidden="true">
           <div class="cols">
-            <div class="w-yen"><h3 data-i18n>円の世界</h3><p data-i18n>国は国債を出してお金を借りる。日本では国債の多くを日本銀行が持っていて、お金を増やして国の支出を支える形にもなっている。</p></div>
-            <div class="w-btc"><h3 data-i18n>ビットコイン本位制の世界</h3><p data-i18n>お金を増やせないので、国の支出は税金か、貸してくれる人からの借金でまかなうしかない。何にいくら使うかが見えやすくなる。</p></div>
+            <div class="w-yen"><h3 data-i18n>円の世界</h3><p data-i18n>国債を日本銀行が買うことで、お金を増やしながら支出を支えられる。</p></div>
+            <div class="w-btc"><h3 data-i18n>ビットコイン本位制の世界</h3><p data-i18n>お金を増やせないため、支出は税金か借金だけでまかなうことになる。</p></div>
           </div>
         </div>
         <div class="role off" data-role="slump" aria-hidden="true">
           <div class="cols">
-            <div class="w-yen"><h3 data-i18n>円の世界</h3><p data-i18n>不景気になると、日本銀行が金利を下げたりお金を増やしたりして支える。そのぶん、お金を持っている人の買う力は薄まる。</p></div>
-            <div class="w-btc"><h3 data-i18n>ビットコイン本位制の世界</h3><p data-i18n>お金を増やして支えることはできない。立ち直るまで苦しい時期が長くなるおそれがある。そのかわり、救済のために誰かの貯金が薄まることもない。</p></div>
+            <div class="w-yen"><h3 data-i18n>円の世界</h3><p data-i18n>利下げやお金を増やす対策で景気を支えられるが、現金の価値は薄まる。</p></div>
+            <div class="w-btc"><h3 data-i18n>ビットコイン本位制の世界</h3><p data-i18n>お金を増やして救済できないぶん、貯金の購買力は薄まらない。</p></div>
           </div>
         </div>
       </div>
@@ -84,12 +85,13 @@
 
   <section>
     <h2 data-i18n>実際に試した国がある</h2>
-    <p class="lede" data-i18n>中米のエルサルバドルは国としてビットコインを広く使う方向へ進み、その後に決まりを改めた。</p>
+    <p class="lede" data-i18n>エルサルバドルは法定通貨としたあと、法律を改めて任意に変えた。</p>
+    <div class="story-art" data-scene="future-country"></div>
     <ol class="steps">
-      <li><span class="when" data-i18n>2021年</span><p data-i18n>ビットコインを法定通貨にした。店は原則として受け取ることになり、国のアプリに登録した人には30ドル分のビットコインが配られた。</p></li>
-      <li><span class="when" data-i18n>2025年</span><p data-i18n>法律を改め、店が受け取るかどうかは任意になった。税金もビットコインでは払えなくなった。</p></li>
+      <li><span class="when" data-i18n>2021年</span><p data-i18n>法定通貨にし、店の受け取りを原則義務化。登録者に30ドル分を配布。</p></li>
+      <li><span class="when" data-i18n>2025年</span><p data-i18n>店の受け取りを任意にし、納税も対象外に改めた。</p></li>
     </ol>
     <p class="hint"><a href="https://reason.com/2025/02/03/el-salvador-walks-back-its-bitcoin-law/" data-i18n>2025年の法改正についての記事（英語）</a></p>
   </section>
 
-<div class="summary"><small data-i18n>考えてみよう</small><span data-i18n>お金の量が増えない世界で、あなたの貯め方や借り方はどう変わるだろう？</span></div>
+<div class="summary"><small data-i18n>考えてみよう</small><span data-i18n>お金の量が増えない世界で、貯め方や借り方はどう変わるだろう？</span></div>

@@ -1,11 +1,12 @@
 <section class="intro">
     <h2 data-i18n>気になり始める理由</h2>
-    <p class="lede" data-i18n>財布に入ったお札や口座に表示される数字で、なぜパンを買えるのだろう？ ビットコインをきっかけに、ふだんのお金の役割を考えてみよう。</p>
+    <p class="lede" data-i18n>財布のお札や口座の数字でなぜパンを買えるのだろう？ お金の役割から考えよう。</p>
+    <div class="story-art" data-scene="money-intro"></div>
   </section>
 
   <section>
     <h2 data-i18n>魚とパンを交換するには？</h2>
-    <p class="lede" data-i18n>市場で魚をパンに換えよう。まずは物々交換。次に、貝がらをお金として使える市場で同じ買い物に挑戦しよう。</p>
+    <p class="lede" data-i18n>物々交換の市場と、貝がらがお金の市場を比べてみよう。</p>
     <div class="card" id="marketGame">
       <div class="market-round">
         <b id="marketRound">物々交換</b>
@@ -21,24 +22,24 @@
       <ol id="marketTrail" class="market-trail" hidden></ol>
       <div class="pbtns">
         <button type="button" id="btnMoney" hidden data-i18n>今度は貝がらで買い物する</button>
-        <button type="button" id="btnRetry" hidden data-i18n>もう一度試す</button>
+        <button type="button" id="btnRetry" hidden data-i18n>もう一度ためす</button>
       </div>
     </div>
-    <p class="hint" data-i18n>村の人が貝がらを受け取ってくれるなら、魚をある人に売り、受け取った貝がらで別の人からパンを買える。</p>
   </section>
 
   <section>
     <h2 data-i18n>お金にはどんな役割がある？</h2>
-    <p class="lede" data-i18n>お金には3つの役割がある。代金を払いやすくなり、値段を比べやすくなり、あとで使う分を取っておきやすくなる。</p>
+    <p class="lede" data-i18n>お金の役割は、支払う・値段を比べる・あとで使うの3つだ。</p>
+    <div class="story-art" data-scene="money-roles"></div>
     <div class="cols roles">
-      <div class="card vcard" data-i18n-html><b style="color:var(--color-secondary)">支払う</b><br>店がお金を受け取ってくれるので、パンや魚を買える。</div>
-      <div class="card vcard" data-i18n-html><b style="color:var(--color-secondary)">値段を比べる</b><br>パンが200円、魚が400円なら、同じ単位で値段を比べられる。</div>
-      <div class="card vcard" data-i18n-html><b style="color:var(--color-secondary)">あとで使う</b><br>今日受け取った分を、明日の買い物に回せる。</div>
+      <div class="card vcard" data-i18n-html><b style="color:var(--color-secondary)">支払う</b><br>誰もが受け取るから買い物できる。</div>
+      <div class="card vcard" data-i18n-html><b style="color:var(--color-secondary)">値段を比べる</b><br>同じ単位で高い安いを比べられる。</div>
+      <div class="card vcard" data-i18n-html><b style="color:var(--color-secondary)">あとで使う</b><br>受け取った分を明日に回せる。</div>
     </div>
     <figure class="card money-history">
       <span class="money-coin"><img src="../media/kanei-tsuho-four-mon.webp" width="640" height="588" loading="lazy" decoding="async" alt="裏面に波模様があり、中央に四角い穴が開いた寛永通宝" data-i18n-label></span>
       <figcaption>
-        <span data-i18n>江戸時代の寛永通宝。この1枚は4文。いまの円と同じように、文は値段を数える単位だった。</span>
+        <span data-i18n>江戸時代の寛永通宝（4文）。文は値段を数える単位だった。</span>
         <a href="https://www.clevelandart.org/art/1918.695" data-i18n>クリーブランド美術館所蔵</a>
       </figcaption>
     </figure>
@@ -46,24 +47,24 @@
 
   <section>
     <h2 data-i18n>お金に向いているのはどんなもの？</h2>
-    <p class="lede" data-i18n>3つの役割を果たすには、お金にするものにも向き不向きがある。よく挙げられる6つの性質に、ビットコインの話でよく加わる「検証できる」を足した7つで、現金・金・ビットコインを比べてみよう。</p>
+    <p class="lede" data-i18n>7つの性質で現金・金・ビットコインを比べてみよう。</p>
     <div class="card">
       <table class="tbl money-compare">
         <caption data-i18n>現金・金・ビットコインを7つの性質で比べる</caption>
         <colgroup><col class="trait-col"><col><col><col></colgroup>
         <thead><tr><th scope="col" data-i18n>性質</th><th scope="col" data-i18n>現金</th><th scope="col" data-i18n>金</th><th scope="col" data-i18n>ビットコイン</th></tr></thead>
         <tbody>
-          <tr><th scope="row"><b data-i18n>長持ちする</b><span class="trait-desc" data-i18n>腐ったり壊れたりしにくい</span></th><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>破れたり燃えたりする</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>さびず、形が残る</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>記録が残る限り消えない</span></td></tr>
-          <tr><th scope="row"><b data-i18n>持ち運べる</b><span class="trait-desc" data-i18n>持ち歩いたり、人に渡したりしやすい</span></th><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>財布に入る</span></td><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>重く、運ぶのに手間がかかる</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>鍵があればどこへでも送れる</span></td></tr>
-          <tr><th scope="row"><b data-i18n>細かく分けられる</b><span class="trait-desc" data-i18n>お釣りを出せるように、小さく分けられる</span></th><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>1円単位まで</span></td><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>削って分けるのは大変</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>1億分の1まで</span></td></tr>
-          <tr><th scope="row"><b data-i18n>どれも同じ価値</b><span class="trait-desc" data-i18n>どの1単位も同じものとして扱える</span></th><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>同じ額面なら同じ</span></td><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>純度を確かめる必要がある</span></td><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>履歴で嫌がられるコインもある</span></td></tr>
-          <tr><th scope="row"><b data-i18n>簡単に増やせない</b><span class="trait-desc" data-i18n>量が限られていて、勝手に増やせない</span></th><td><span class="mark ng" role="img" aria-label="向いていない" data-i18n-label>×</span><span data-i18n>中央銀行が増やせる</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>掘り出すのに手間がかかる</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>上限は約2,100万BTC</span></td></tr>
-          <tr><th scope="row"><b data-i18n>みんなが受け取る</b><span class="trait-desc" data-i18n>多くの人がこれで支払えると認めて受け取る</span></th><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>国内ならどこでも</span></td><td><span class="mark ng" role="img" aria-label="向いていない" data-i18n-label>×</span><span data-i18n>そのままでは店で使えない</span></td><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>受け取る店はまだ少ない</span></td></tr>
-          <tr><th scope="row"><b data-i18n>検証できる</b><span class="trait-desc" data-i18n>本物か偽物かを確かめられる。ビットコインの話でよく加わる7つ目</span></th><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>透かしなどで見分ける</span></td><td><span class="mark ng" role="img" aria-label="向いていない" data-i18n-label>×</span><span data-i18n>純度は専門の検査が必要</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>誰でも自分で確かめられる</span></td></tr>
+          <tr><th scope="row"><b data-i18n>長持ちする</b><span class="trait-desc" data-i18n>壊れにくい</span></th><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>破れたり燃えたりする</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>さびず、形が残る</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>記録が残る限り消えない</span></td></tr>
+          <tr><th scope="row"><b data-i18n>持ち運べる</b><span class="trait-desc" data-i18n>運びやすい</span></th><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>財布に入る</span></td><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>重く運びにくい</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>鍵があれば送れる</span></td></tr>
+          <tr><th scope="row"><b data-i18n>細かく分けられる</b><span class="trait-desc" data-i18n>お釣りを出せる</span></th><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>1円単位まで</span></td><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>削って分けるのは大変</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>1億分の1まで</span></td></tr>
+          <tr><th scope="row"><b data-i18n>どれも同じ価値</b><span class="trait-desc" data-i18n>単位が均質</span></th><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>同じ額面なら同じ</span></td><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>純度の確認が必要</span></td><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>履歴で嫌がられることも</span></td></tr>
+          <tr><th scope="row"><b data-i18n>簡単に増やせない</b><span class="trait-desc" data-i18n>量が限られる</span></th><td><span class="mark ng" role="img" aria-label="向いていない" data-i18n-label>×</span><span data-i18n>中央銀行が増やせる</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>採掘に手間がかかる</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>上限は約2,100万BTC</span></td></tr>
+          <tr><th scope="row"><b data-i18n>みんなが受け取る</b><span class="trait-desc" data-i18n>支払いに使える</span></th><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>国内ならどこでも</span></td><td><span class="mark ng" role="img" aria-label="向いていない" data-i18n-label>×</span><span data-i18n>店では使えない</span></td><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>使える店はまだ少ない</span></td></tr>
+          <tr><th scope="row"><b data-i18n>検証できる</b><span class="trait-desc" data-i18n>偽物を見分けられる</span></th><td><span class="mark weak" role="img" aria-label="弱点がある" data-i18n-label>△</span><span data-i18n>透かしなどで確認</span></td><td><span class="mark ng" role="img" aria-label="向いていない" data-i18n-label>×</span><span data-i18n>専門の検査が必要</span></td><td><span class="mark ok" role="img" aria-label="向いている" data-i18n-label>○</span><span data-i18n>誰でも確かめられる</span></td></tr>
         </tbody>
       </table>
-      <p class="hint" data-i18n>○は向いている、△は弱点がある、×は向いていない。どこを重く見るかで評価は変わる。</p>
+      <p class="hint" data-i18n>○は向いている、△は弱点あり、×は不向き。</p>
     </div>
   </section>
 
-<div class="summary"><small data-i18n>考えてみよう</small><span data-i18n>支払う・値段を比べる・あとで使う。あなたならビットコインをどの役割に使いたい？</span></div>
+<div class="summary"><small data-i18n>考えてみよう</small><span data-i18n>支払う・比べる・貯める。ビットコインをどの役割に使いたい？</span></div>

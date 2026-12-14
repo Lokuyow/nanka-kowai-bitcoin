@@ -1,4 +1,5 @@
 import { error } from '@sveltejs/kit';
+import { renderScene } from '../../lib/scenes.js';
 import { ARTICLES, BASE_PATH } from '../../lib/site.js';
 
 // 本文の HTML はリポジトリ内の原稿だけを読み込む。
@@ -20,7 +21,12 @@ export function load({ params }) {
   const source = bodies['../../lib/articles/' + article.slug + '.html'];
   if (!source) error(500, '記事の本文が見つかりません');
   // 英語版（/en/）でも同じ画像を指すよう、原稿の相対パスをサイトのルートからのパスにする。
-  const body = source.replace(/(\s(?:src|srcset)=")\.\.\//g, '$1' + BASE_PATH);
+  // あわせて挿絵プレースホルダーを inline SVG に展開する。
+  const body = source
+    .replace(/(\s(?:src|srcset)=")\.\.\//g, '$1' + BASE_PATH)
+    .replace(/<div class="story-art" data-scene="([^"]+)"><\/div>/g, (_, id) =>
+      `<div class="story-art" aria-hidden="true">${renderScene(id)}</div>`
+    );
 
   return {
     article,

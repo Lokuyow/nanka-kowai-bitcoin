@@ -1,41 +1,43 @@
-<div class="answer" data-i18n-html>手数料は送り方しだい。<br>出金手数料は取引所が決める。<br>自分で送る手数料は混み具合や取引の大きさで変わる。</div>
+<div class="answer" data-i18n-html>手数料は送り方しだい。<br>取引所の出金と自分の送金で決まり方が違う。</div>
 
   <section class="intro">
     <h2 data-i18n>そう思ってしまう理由</h2>
-    <p class="lede" data-i18n>取引所の明細には出金手数料がまとめて表示される。その金額を見ると、自分のウォレットから送るときも同じ手数料がかかると思うかもしれない。</p>
+    <p class="lede" data-i18n>取引所の明細に出る出金手数料を見て、どの送金も同じ高さだと思う。</p>
+    <div class="story-art" data-scene="fee-intro"></div>
   </section>
 
   <section>
     <h2 data-i18n>2種類の手数料</h2>
-    <p class="lede" data-i18n>取引所から出金するときは、取引所が決めた手数料を払う。自分のウォレットから送るときは、取引を記録するマイナーに手数料を払う。</p>
+    <p class="lede" data-i18n>出金は取引所、自分の送金はマイナーに払う。</p>
+    <div class="story-art" data-scene="fee-two-ways"></div>
     <div class="cols" style="margin-top:12px">
       <div class="receipt">
-        <h3 data-i18n>取引所から出金する例</h3>
+        <h3 data-i18n>取引所から出金</h3>
         <div class="line"><span data-i18n>出金する額</span><span>0.1 BTC</span></div>
         <div class="line hl"><span data-i18n>出金手数料</span><span>0.0005 BTC</span></div>
-        <div class="line"><span data-i18n>手数料の決め方</span><span data-i18n-html>取引所が設定</span></div>
+        <div class="line"><span data-i18n>決め方</span><span data-i18n-html>取引所が設定</span></div>
       </div>
       <div class="receipt">
-        <h3 data-i18n>自分のウォレットから送る例</h3>
+        <h3 data-i18n>自分で送金</h3>
         <div class="line"><span data-i18n>送る額</span><span>0.1 BTC</span></div>
-        <div class="line hl"><span data-i18n>送金手数料</span><span data-i18n>取引ごとに変わる</span></div>
+        <div class="line hl"><span data-i18n>送金手数料</span><span data-i18n>取引ごとに変動</span></div>
         <div class="line live-line" id="liveFeeLine" hidden>
           <span><span id="liveFeeLabel"></span><sup class="fee-note-ref"><a id="liveFeeRef" href="#liveFeeSrc">※1</a></sup></span>
           <span id="liveFeeMain"></span>
         </div>
-        <div class="line"><span data-i18n>手数料の決め方</span><span data-i18n-html>混雑や取引データの大きさで変わる</span></div>
+        <div class="line"><span data-i18n>決め方</span><span data-i18n-html>混雑とデータ量で変動</span></div>
       </div>
     </div>
     <!-- 送金手数料の目安に出てくる単位を短く説明する -->
     <dl class="terms">
-      <div><dt>sats</dt><dd data-i18n>ビットコインの最小単位 satoshi の数。1 BTC = 1億 sats</dd></div>
-      <div><dt>sat/vB</dt><dd data-i18n>手数料の率。取引データの大きさ 1 vB（仮想バイト）あたり何 sats 払うか</dd></div>
+      <div><dt>sats</dt><dd data-i18n>最小単位 satoshi。1 BTC = 1億 sats</dd></div>
+      <div><dt>sat/vB</dt><dd data-i18n>データ量 1 vB あたりの手数料率</dd></div>
     </dl>
   </section>
 
   <section>
     <h2><span data-i18n>手数料と相手に届く額の比較</span><sup class="fee-note-ref"><a id="feeNoteRef" href="#feeNote">※1</a></sup></h2>
-    <p class="lede" data-i18n>この例では取引所の出金手数料と送金データの大きさを固定している。送金に使う予算を変えて、手数料と相手に届く額を比べてみよう。</p>
+    <p class="lede" data-i18n>予算と送り方を変えて、届く額を比べよう。</p>
     <div class="card" id="sendCard">
       <label><span data-i18n>使う予算:</span> <b id="amtLbl">11,200円</b><input type="range" id="amtRange" min="0" max="100" value="45" aria-label="送金に使う予算" data-i18n-label></label>
       <div class="routebtns">
@@ -58,9 +60,9 @@
       </div>
     </div>
   </section>
-<p class="note" data-i18n>手数料に出てくる 0.0005 BTC のように、1 BTCより小さい量も買える。その仕組みは前の話で見た。</p>
-<div class="summary"><small data-i18n>一言まとめ</small><span data-i18n>取引所の出金手数料とネットワーク手数料は別々に決まる</span></div>
+<p class="note" data-i18n>0.0005 BTC のような少額の仕組みは前の話で紹介した。</p>
+<div class="summary"><small data-i18n>一言まとめ</small><span data-i18n>出金手数料とネットワーク手数料は別々に決まる</span></div>
 <div class="fee-notes">
   <p id="liveFeeSrc" data-note-mark="※1" hidden></p>
-  <p id="feeNote" data-note-mark="※1" data-i18n>手数料は目安。取引所の出金手数料は一例として 0.0005 BTC で計算している。</p>
+  <p id="feeNote" data-note-mark="※1" data-i18n>手数料は目安。出金手数料は一例として 0.0005 BTC で計算。</p>
 </div>

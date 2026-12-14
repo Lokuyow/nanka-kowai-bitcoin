@@ -1,13 +1,14 @@
-<div class="answer" data-i18n-html>ビットコインが電気を使うのは過去の取引を書き換えにくくするためだ。</div>
+<div class="answer" data-i18n-html>電力を使うのは、過去の記録を書き換えにくくするためだ。</div>
 
   <section class="intro">
     <h2 data-i18n>そう思ってしまう理由</h2>
-    <p class="lede" data-i18n>「小さな国ひとつ分の電力を使っている」という数字にばかり注目が集まる。何のために電力を使うのかはあまり語られない。</p>
+    <p class="lede" data-i18n>「小さな国ひとつ分の電力」という見出しだけを見ると、無駄遣いに見える。</p>
+    <div class="story-art" data-scene="energy-intro"></div>
   </section>
 
   <section>
-    <h2 data-i18n>過去のブロックを書き換えるのに必要な計算</h2>
-    <p class="lede" data-i18n>取引をまとめた記録を「ブロック」と呼ぶ。新しいブロックをつなぐたびに計算が必要で、その計算に電力がかかる。</p>
+    <h2 data-i18n>過去のブロックを書き換える計算</h2>
+    <p class="lede" data-i18n>取引をまとめた「ブロック」をつなぐたびに計算と電力が必要になる。</p>
     <figure class="card work-diagram">
       <ol class="work-blocks">
         <li><span data-i18n-html>変更する<br>ブロック</span></li>
@@ -15,15 +16,16 @@
         <li><span data-i18n-html>さらに次の<br>ブロック</span></li>
       </ol>
       <figcaption>
-        <p class="work-redo" data-i18n>図の最初の1つを変えるだけでも、そのブロックと右に並ぶブロックすべての計算をやり直す必要がある。</p>
-        <p class="work-note" data-i18n>計算をやり直す間にも、元の記録には新しいブロックが加わる。元の記録を追い越すには、その分も計算が必要になる。</p>
+        <p class="work-redo" data-i18n>1つ直すだけでも、後ろに並ぶすべてのブロックを計算し直す必要がある。</p>
+        <p class="work-note" data-i18n>その間にも元の列は伸びるので、追いつくには膨大な計算がいる。</p>
       </figcaption>
     </figure>
   </section>
 
   <section>
     <h2 data-i18n>マイニングにはどんな電源が使われる？</h2>
-    <p class="lede" data-i18n>環境への負荷は使う電力の量と発電方法の両方で変わる。図ではケンブリッジ大学のチームが調査した事業者の電源構成を示している。</p>
+    <p class="lede" data-i18n>環境への負荷は発電方法でも変わる。ケンブリッジ大学の調査による電源構成がこちら。</p>
+    <div class="story-art" data-scene="energy-power"></div>
     <div class="card">
       <div class="stackbar">
         <div class="seg1" style="width:42.6%"></div>
@@ -41,7 +43,7 @@
 
   <section>
     <h2 data-i18n>マイニング競争に参加してみる</h2>
-    <p class="lede" data-i18n>マイナーはルールを満たすブロックを作るために計算を繰り返し、そのブロックが台帳に加わると報酬を得る。計算力の割合を変えて試してみよう。</p>
+    <p class="lede" data-i18n>計算力の割合を変えて、ブロックを当てる確率と消費電力を試そう。</p>
     <div class="card" id="mineCard">
       <label><span data-i18n>あなたの計算力（全体に占める割合）:</span> <b id="minePct">5%</b><input type="range" id="mineRange" min="1" max="40" value="5" aria-label="あなたの計算力の割合" data-i18n-label></label>
       <div class="center" style="margin:12px 0"><button id="mineBtn" type="button" data-i18n>掘る（次のブロックに挑戦）</button></div>
@@ -51,8 +53,8 @@
         <div><span data-i18n>使った電気</span> <b id="mineKwh">0</b> kWh</div>
       </div>
       <p class="minemsg" id="mineMsg" aria-live="polite">計算力が大きいほど当たりやすい。でも、外れても電気は使っている。</p>
-      <p class="hint" data-i18n>この図では次のブロックを見つける確率を、全体に占める計算力の割合で表す。電力消費量はイメージ。</p>
+      <p class="hint" data-i18n>確率は計算力の割合、電力消費量はイメージ。</p>
     </div>
   </section>
 
-<div class="summary"><small data-i18n>一言まとめ</small><span data-i18n>電力を使って積み上げた計算が過去の記録を書き換えにくくしている</span></div>
+<div class="summary"><small data-i18n>一言まとめ</small><span data-i18n>電力を使って積み上げた計算が記録の書き換えを防いでいる</span></div>

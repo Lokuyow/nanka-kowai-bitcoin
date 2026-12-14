@@ -1,20 +1,22 @@
-<div class="answer" data-i18n-html>取引所に預けたビットコインは、ハッキングで盗まれることがある。<br>盗まれた資産の送金も台帳に残る。</div>
+<div class="answer" data-i18n-html>盗まれるのは取引所の資産や秘密鍵。<br>台帳にはその送金も記録される。</div>
 
   <section class="intro">
     <h2 data-i18n>そう思ってしまう理由</h2>
-    <p class="lede" data-i18n>ニュースで「ビットコイン○億円が流出」と読むと、ビットコインの仕組み自体が破られて資産が盗まれたように見える。</p>
+    <p class="lede" data-i18n>「ビットコイン流出」の見出しを見ると、仕組みごと破られたように見える。</p>
+    <div class="story-art" data-scene="hack-intro"></div>
     <div class="card center" style="font-size:17px;font-weight:700">
       <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 22h16a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v16a2 2 0 0 1-2 2Z"/><path d="M4 22a2 2 0 0 1-2-2v-9c0-1.1.9-2 2-2h2"/><path d="M18 14h-8"/><path d="M15 18h-5"/><path d="M10 6h8v4h-8V6Z"/></svg> <span data-i18n>「</span><span class="strike" data-i18n>ビットコインがハッキングされた</span><span data-i18n>」</span><br>
       <span style="color:var(--red)" data-i18n>正しくは「取引所の金庫が破られた」</span>
-      <p class="hint hint-strong" data-i18n>銀行に強盗が入っても、「円という仕組みが破られた」とは言わない。</p>
+      <p class="hint hint-strong" data-i18n>銀行強盗があっても「円の仕組みが破られた」とは言わない。</p>
     </div>
   </section>
 
   <section>
     <h2 data-i18n>資産の盗難と台帳に残る送金記録</h2>
-    <p class="lede" data-i18n>2024年5月31日、取引所DMM Bitcoinが管理していた顧客の資産4,502.9 BTCが不正に送金された。その送金も通常の取引と同じように台帳に記録された。</p>
+    <p class="lede" data-i18n>2024年5月31日、DMM Bitcoinから4,502.9 BTCが不正に送金された。その記録も台帳に残る。</p>
     <p class="note"><a href="https://lfb.mof.go.jp/kantou/kinyuu/pagekthp0270000030.html" data-i18n>関東財務局の発表</a> · <a href="https://www.npa.go.jp/bureau/cyber/koho/caution/caution20241224.html" data-i18n>警察庁の発表</a></p>
-    <p class="lede" data-i18n>個人でも、端末のウイルス感染や偽サイトなどで秘密鍵が漏れると、ビットコインを盗まれることがある。自分で管理する場合も、秘密鍵の扱いには注意が必要だ。</p>
+    <p class="lede" data-i18n>個人でも、ウイルスや偽サイトで秘密鍵が漏れると盗まれる。</p>
+    <div class="story-art" data-scene="hack-key"></div>
     <div class="cols" style="margin-top:12px">
       <div class="card safe-wrap" style="margin-top:0">
         <svg width="150" height="130" viewBox="0 0 150 130" aria-hidden="true">
@@ -27,7 +29,7 @@
           <path class="crack" d="M30 20 L58 48 L48 62 L74 88 L66 112" stroke="#d33" stroke-width="3.5" fill="none" stroke-linecap="round"/>
         </svg>
         <div style="font-weight:700" data-i18n>取引所の金庫</div>
-        <p class="hint" data-i18n-html>取引所は預かった資産を管理する。<br>その管理の仕組みを破られると資産を失う。</p>
+        <p class="hint" data-i18n-html>管理の仕組みを破られると<br>預けた資産を失う。</p>
       </div>
       <div class="card" style="margin-top:0">
         <div class="chain">
@@ -37,14 +39,14 @@
           <div class="blk new" data-i18n>新着</div>
         </div>
         <div style="font-weight:700;text-align:center" data-i18n>ビットコインの台帳</div>
-        <p class="hint" data-i18n-html>取引は世界中の参加者が検証し、<br>取引所とは別に台帳に記録される。</p>
+        <p class="hint" data-i18n-html>取引は世界中の参加者が確かめ、<br>台帳に記録する。</p>
       </div>
     </div>
   </section>
 
   <section>
     <h2 data-i18n>手元の台帳の書き換え</h2>
-    <p class="lede" data-i18n>手元の台帳で自分の残高を増やし、ほかのノードに見せるとどうなる？ 図では取引履歴から計算した残高だけを表示している。</p>
+    <p class="lede" data-i18n>手元で残高を増やして送っても、ほかのノードに受け入れられない。</p>
     <div class="card" id="hackCard">
       <div class="copies">
         <div class="copy mine" id="hkCopyMine">
@@ -69,8 +71,8 @@
       </div>
       <p class="hkmsg" id="hkMsg" aria-live="polite">ノードは取引履歴を保存し、取引がルールに合うか確かめる。</p>
       <div class="stamp-zone"><div class="idle" aria-hidden="true"><svg class="scene" viewBox="0 0 240 110"><ellipse class="sh" cx="50" cy="103" rx="32" ry="3.5"/><ellipse class="sh" cx="122" cy="103" rx="24" ry="3.5"/><ellipse class="sh" cx="206" cy="103" rx="26" ry="3.5"/><path class="nf" d="M20 62q15-6 30 0v34q-15-6-30 0z"/><path class="nf" d="M50 62q15-6 30 0v34q-15-6-30 0z"/><path class="nl" d="M26 72h18M26 79h18M26 86h12"/><path class="al" d="M58 79l5 5 10-11"/><g class="float"><g transform="translate(84.88 39.92) scale(0.72)"><path class="gb" d="M22 78C21 55 24 30 38 20 47 13 60 14 66 24 71 33 70 46 73 56 76 66 81 72 86 76 88 78 87 80 84 81 79 83 74 83 70 82 66 81 64 84 63 87 62 90 58 90 54 89 48 87 42 86 37 88 32 90 26 89 23 85 22 83 22 81 22 78Z"/><g transform="translate(0.00 0)"><ellipse class="ge" cx="40" cy="37" rx="4" ry="5" transform="rotate(-10 40 37)"/><ellipse class="ge" cx="55" cy="39" rx="3.8" ry="5" transform="rotate(8 55 39)"/></g><path class="ge" transform="translate(0.00 0)" d="M43.5 46.5Q48.5 47.8 53 47.2 53.2 53 48.3 53.6 43.8 53.3 43.5 46.5Z"/></g><circle class="ac" cx="124" cy="19" r="6"/><rect class="ac" x="121" y="24" width="6" height="8" rx="1"/><rect class="ac" x="110" y="32" width="28" height="9" rx="2"/><rect class="af" x="112" y="41" width="24" height="3" rx="1"/><path class="gb" d="M30.5 63.5C34 61 38.5 62.5 39 66.5 39.5 70.5 35.5 73 32 72 28.5 71 27.5 66 30.5 63.5Z" transform="translate(115 46) rotate(30) scale(0.72) translate(-33.5 -67)"/><path class="gb" d="M30.5 63.5C34 61 38.5 62.5 39 66.5 39.5 70.5 35.5 73 32 72 28.5 71 27.5 66 30.5 63.5Z" transform="translate(135 46) rotate(-30) scale(0.72) translate(-33.5 -67)"/></g><path class="nl" d="M186 56L212 44M186 56l18 26M212 44l14 28M204 82l22-10"/><circle class="ac" cx="186" cy="56" r="7"/><circle class="ac" cx="212" cy="44" r="7"/><circle class="ac" cx="204" cy="82" r="7"/><circle class="ac" cx="226" cy="72" r="7"/><path class="af tw" d="M98 17.2l1.28 3.52 3.52 1.28-3.52 1.28-1.28 3.52-1.28-3.52-3.52-1.28 3.52-1.28z"/><path class="af tw d2" d="M160 26.4l0.96 2.64 2.64 0.96-2.64 0.96-0.96 2.64-0.96-2.64-2.64-0.96 2.64-0.96z"/></svg></div><span class="stamp" data-i18n>ルール違反で却下</span></div>
-      <p class="hint"><span data-i18n>却下された回数:</span> <span id="hkTries">0</span><span data-i18n> 回。何度送っても、結果は同じ。</span></p>
+      <p class="hint"><span data-i18n>却下された回数:</span> <span id="hkTries">0</span><span data-i18n> 回。何度送っても同じ。</span></p>
     </div>
   </section>
 
-<div class="summary"><small data-i18n>一言まとめ</small><span data-i18n>取引所から資産が盗まれてもその送金は台帳に記録される</span></div>
+<div class="summary"><small data-i18n>一言まとめ</small><span data-i18n>取引所から盗まれても、その送金記録は台帳に残る</span></div>

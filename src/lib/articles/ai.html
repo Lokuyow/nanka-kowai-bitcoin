@@ -1,13 +1,14 @@
-<div class="answer" data-i18n-html>AIとマイニングは電力を取り合うことがある。<br>採掘に使う計算力が落ちれば、あとで難易度も下がる。</div>
+<div class="answer" data-i18n-html>AIと電力を取り合うことはある。<br>計算力が落ちれば、あとで難易度も下がる。</div>
 
   <section class="intro">
     <h2 data-i18n>そう思ってしまう理由</h2>
-    <p class="lede" data-i18n>マイニングと聞いて、高性能なコンピューターで計算する様子を思い浮かべる。AIブームでGPUが足りないというニュースを見ると、マイニングでも機材が足りなくなりそうに見える。</p>
+    <p class="lede" data-i18n>AIブームでGPUが足りないと聞くと、マイニングも止まるように見える。</p>
+    <div class="story-art" data-scene="ai-intro"></div>
   </section>
 
   <section>
     <h2 data-i18n>マイニングの専用機とAIのGPU</h2>
-    <p class="lede" data-i18n>いまのビットコインのマイニングには専用機（ASIC）を使う。AIが使うGPUとは機材が違う。</p>
+    <p class="lede" data-i18n>採掘に使うASICとAIのGPUは別の機材だ。</p>
     <div class="card">
       <div class="toolrow">
         <div class="tool">
@@ -20,21 +21,21 @@
           <b>GPU</b><span data-i18n-html>AIの学習やゲームなど<br>さまざまな計算に使う</span>
         </div>
       </div>
-      <p class="hint" data-i18n>機材は違っても、同じ地域では電力や設備を取り合うことがある。</p>
+      <p class="hint" data-i18n>機材は違っても、同じ地域で電力を取り合うことはある。</p>
     </div>
   </section>
 
   <section>
     <h2 data-i18n>電力の取り合いと採掘拠点の移転</h2>
-    <p class="lede"><span data-i18n>2024年、採掘事業者のCore ScientificはAI向けの計算設備を提供する契約を結んだ。同社は既存の拠点を改修し、CoreWeaveのGPUを設置するために約200 MW分の設備を用意すると発表した。</span> <a href="https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-24-026483/corzcoreweavehpc.htm" data-i18n>Core Scientificの発表</a></p>
-    <p class="lede" data-i18n>AIが電気をたくさん使うようになったら、マイニングはどうなる？ ある地域の電気をAIデータセンターに回して様子を見てみよう。</p>
+    <p class="lede"><span data-i18n>2024年、採掘事業者のCore ScientificはCoreWeaveのGPU向けに約200 MW分の設備を提供する契約を結んだ。</span> <a href="https://investors.corescientific.com/sec-filings/all-sec-filings/content/0001628280-24-026483/corzcoreweavehpc.htm" data-i18n>Core Scientificの発表</a></p>
+    <div class="story-art" data-scene="ai-migrate"></div>
     <div class="card" id="powCard">
       <label><span data-i18n>その地域の電気をAIへ回す:</span> <b id="powPct">20%</b><input type="range" id="powRange" min="0" max="90" value="20" aria-label="AIへ回す電気の割合" data-i18n-label></label>
       <div class="powrow"><span class="pow-lbl" data-i18n>その地域のマイニング</span><div class="powbar"><div class="powfill mine" id="powMine" style="width:62%"></div></div><b id="powMineV">62</b></div>
       <div class="powrow"><span class="pow-lbl" data-i18n>安い電気の地域へ移転</span><div class="powbar"><div class="powfill move" id="powMove" style="width:17%"></div></div><b id="powMoveV">17</b></div>
       <div class="powrow"><span class="pow-lbl" data-i18n>世界のマイニング全体</span><div class="powbar"><div class="powfill all" id="powAll" style="width:98%"></div></div><b id="powAllV">98</b></div>
       <p class="powcap" id="powCap" aria-live="polite">この地域では、AIとマイニングがまだ両立している。</p>
-      <p class="hint" data-i18n>図では電気をAIに回す前の世界の計算力を100として、採掘拠点が移る例を示している。世界の計算力が落ちるとブロックができる間隔は一時的に延びる。2,016ブロックごとに難易度を調整すると、ブロックの間隔は平均約10分に近づく。</p>
+      <p class="hint" data-i18n>世界の計算力が落ちても、2,016ブロックごとに難易度を調整し平均約10分に戻す。</p>
     </div>
   </section>
-<div class="summary"><small data-i18n>一言まとめ</small><span data-i18n>電力の取り合いは起こりうる。ビットコインは計算力の変化に合わせて難易度を調整する</span></div>
+<div class="summary"><small data-i18n>一言まとめ</small><span data-i18n>電力を取り合っても、難易度の自動調整で採掘は続く</span></div>
