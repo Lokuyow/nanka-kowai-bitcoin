@@ -23,7 +23,7 @@ export default {
   "発行": "Issuance",
   "新規発行": "New issuance",
   "100万": "1M",
-  'なんか よくわからんけど<br>こわい ビットコイン': "I don't really get it,<br>but it's scary: Bitcoin",
+  'こわビ': "I don't really get it,<br>but it's scary: Bitcoin",
   '名前は知ってる': "I've heard the name",
   'ニュースで見たよ': 'I saw it on the news',
   'ちょっと詳しいよ': 'I know a thing or two',
