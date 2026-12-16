@@ -95,6 +95,21 @@ test('図解: スライダーの塗りが初期値・キー操作・項目の切
     assert.ok(Number(await meter.textContent()) > initialScore);
     await want.press('Home');
     assert.equal(await meter.textContent(), '0');
+
+    await page.locator('[data-item="doodle"]').click();
+    assert.equal(await want.inputValue(), '0');
+    assert.equal(await scarce.inputValue(), '100');
+    assert.equal(await page.locator('#valWant').textContent(), '0');
+    assert.equal(await page.locator('#valScarce').textContent(), '100');
+    assert.equal(await meter.textContent(), '0');
+
+    const beforeWant = await want.inputValue();
+    const beforeScarce = await scarce.inputValue();
+    await page.locator('#btnEvent').click();
+    assert.notEqual((await page.locator('#evtMsg').textContent()).trim(), '');
+    const afterWant = await want.inputValue();
+    const afterScarce = await scarce.inputValue();
+    assert.ok(afterWant !== beforeWant || afterScarce !== beforeScarce, '事件ボタンでスライダーが動くこと');
   } finally {
     await page.close();
   }

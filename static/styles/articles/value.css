@@ -1,8 +1,10 @@
 .tlbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
-.tlbtns button{padding:10px 16px;min-height:44px;font-size:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.tlbtns button{padding:10px 14px;min-height:44px;font-size:14px;background:#fff;color:var(--ink);border:1px solid var(--line)}
 .tlbtns button.on{background:var(--color-secondary-bg);border-color:var(--color-secondary);color:var(--color-secondary);font-weight:700}
-.sliders{margin-top:18px;display:grid;gap:8px}
-.sliders label{font-size:14px;font-weight:700}
+.sliders{margin-top:18px;display:grid;gap:10px}
+.sliders label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.sl-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.sl-val{font-size:15px;font-weight:700;color:var(--color-secondary);font-variant-numeric:tabular-nums}
 .meterwrap{margin-top:18px}
 .meterlabel{font-size:13px;color:var(--sub)}
 .meter{height:22px;background:#f3ead9;border-radius:999px;overflow:hidden;margin-top:4px}
@@ -10,6 +12,36 @@
 .meternum{font-size:26px;font-weight:900;text-align:right;margin-top:2px;line-height:1.2}
 .evtmsg{font-size:14px;color:var(--color-secondary);font-weight:700;min-height:1.7em;margin:10px 0 0}
 .labmsg{font-size:15px;min-height:3.4em;margin:4px 0 14px}
+
+.backing-compare{width:100%;table-layout:fixed;font-size:13.5px}
+.backing-compare .col-item{width:26%}
+.backing-compare :is(th,td){overflow-wrap:anywhere;hyphens:auto}
+.backing-compare thead th{text-align:center}
+.backing-compare thead th:first-child{text-align:left;white-space:normal}
+.backing-compare caption{text-align:left;font-weight:700;margin-bottom:8px;font-size:14px}
+.backing-compare tr.hl-row th,.backing-compare tr.hl-row td{background:var(--color-secondary-bg)}
+.backing-compare tr.hl-row th{color:var(--color-secondary)}
+
+.price-birth{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.price-birth li{position:relative;padding-left:20px;border-left:2px solid var(--line)}
+.price-birth li::before{content:"";position:absolute;left:-6px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--color-primary)}
+.birth-when{display:inline-block;font-size:12px;font-weight:700;color:var(--color-secondary);background:var(--color-secondary-bg);padding:1px 9px;border-radius:999px;margin-bottom:4px}
+.price-birth strong{display:block;font-size:15.5px;line-height:1.4}
+.price-birth p{margin:3px 0 0;font-size:14px;color:var(--sub);line-height:1.55}
+
+.cols.reasons,.cols.risk-grid{margin-top:12px}
+.reason-card{margin-top:0;padding:14px 16px}
+.reason-card b{display:block;font-size:15px;color:var(--color-secondary);margin-bottom:4px}
+.reason-card p{margin:0;font-size:14px;line-height:1.6}
+
+.risk-card{margin-top:0;padding:16px;display:flex;flex-direction:column;align-items:flex-start;gap:8px;border-top:4px solid var(--line)}
+.risk-card.warn{border-top-color:var(--red)}
+.risk-card.note-card{border-top-color:var(--color-secondary)}
+.risk-tag{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px}
+.risk-card.warn .risk-tag{background:#fbeaea;color:var(--red)}
+.risk-card.note-card .risk-tag{background:var(--color-secondary-bg);color:var(--color-secondary)}
+:root[data-theme="dark"] .risk-card.warn .risk-tag{background:color-mix(in srgb,var(--red) 18%,transparent)}
+.risk-card p{margin:0;font-size:14.5px;line-height:1.6}
 
 .gold-figure {
   margin-inline: 0;
@@ -99,10 +131,14 @@
 }
 
 @media (max-width: 520px) {
+  .backing-compare { font-size: 12px; }
+  .backing-compare .col-item { width: 24%; }
+  .backing-compare :is(th, td) { padding: 6px 5px; }
   .gold-demand-legend { grid-template-columns: 1fr; }
   .gold-price-flow { font-size: 12px; }
 }
 @media (max-width: 380px) {
+  .backing-compare { font-size: 11px; }
   .gold-price-flow { gap: 14px; font-size: 11px; }
   .gold-price-flow [aria-hidden] { width: 14px; }
 }

@@ -1,28 +1,101 @@
-<div class="answer" data-i18n-html>交換保証がなくても、売買が成立すれば価格はつく。</div>
+<div class="answer" data-i18n-html>国や実物の裏付けがなくても、欲しい人がいて売買が成立すれば価格はつく。</div>
 
   <section class="intro">
     <h2 data-i18n>そう思ってしまう理由</h2>
-    <p class="lede" data-i18n>国も交換保証もないため、価値を支えるものが何もないように思える。</p>
+    <p class="lede" data-i18n>円には発行する国があり、金には手に取れる実物がある。ビットコインにはどちらもないので、価値を支えるものが何もないように思える。</p>
+  </section>
+
+  <section>
+    <h2 data-i18n>そもそも「裏付け」って何？</h2>
+    <p class="lede" data-i18n>「裏付けがある」と思われがちな法定通貨や金も、価値の支え方はそれぞれ違う。</p>
+    <div class="card">
+      <table class="tbl backing-compare">
+        <caption data-i18n>法定通貨・金・ビットコインの価値の支え方を比べる</caption>
+        <colgroup><col class="col-item"><col><col><col></colgroup>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n>比べる点</th>
+            <th scope="col" data-i18n>法定通貨</th>
+            <th scope="col" data-i18n>金</th>
+            <th scope="col" data-i18n>ビットコイン</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" data-i18n>発行する国や会社</th>
+            <td data-i18n>国・中央銀行</td>
+            <td data-i18n>なし</td>
+            <td data-i18n>なし</td>
+          </tr>
+          <tr class="hl-row">
+            <th scope="row" data-i18n>金などとの交換保証</th>
+            <td data-i18n>なし（いまは金と交換できない）</td>
+            <td data-i18n>なし</td>
+            <td data-i18n>なし</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n>実物・材料としての使い道</th>
+            <td data-i18n>ほぼなし（紙やデータ）</td>
+            <td data-i18n>あり（宝飾品・電子部品）</td>
+            <td data-i18n>なし（データのみ）</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n>価値を支えているもの</th>
+            <td data-i18n>法律（納税・支払い）と国の信用</td>
+            <td data-i18n>希少性と長く続いた資産の信頼</td>
+            <td data-i18n>2,100万枚の上限と誰でも確かめられる仕組み</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="hint" data-i18n>いまの円やドルも金との交換保証はなく、多くの人が受け取るという信用で成り立っている。</p>
+    </div>
   </section>
 
   <section>
     <h2 data-i18n>最初の値段はどうついた？</h2>
-    <p class="lede"><span data-i18n>2010年5月22日、掲示板でピザ2枚と1万 BTCの交換が成立した。保証はなくても、受け取る人がいれば値段がつく。</span> <a href="https://bitcointalk.org/index.php?topic=137.0" data-i18n>当時の掲示板</a></p>
+    <p class="lede" data-i18n>生まれたばかりのビットコインには値段がなかった。最初の価格は、国や会社ではなく人と人の交換から生まれた。</p>
     <div class="story-art" data-scene="value-pizza"></div>
+    <div class="card">
+      <ol class="price-birth">
+        <li>
+          <span class="birth-when" data-i18n>2009年1月</span>
+          <strong data-i18n>値段は0円</strong>
+          <p data-i18n>ネットワークが始まった当初は、取引所も価格もなかった。</p>
+        </li>
+        <li>
+          <span class="birth-when" data-i18n>2010年5月22日</span>
+          <strong data-i18n>ピザ2枚 ＝ 1万 BTC</strong>
+          <p data-i18n>掲示板で「ピザと交換したい」という呼びかけに応じる人が現れ、初めてモノとの交換が成立。</p>
+        </li>
+        <li>
+          <span class="birth-when" data-i18n>その後</span>
+          <strong data-i18n>市場で値段がつく</strong>
+          <p data-i18n>交換したい人が増え、取引所で売り手と買い手が価格を決めるようになった。</p>
+        </li>
+      </ol>
+      <p class="hint"><a href="https://bitcointalk.org/index.php?topic=137.0" data-i18n>当時の掲示板（Bitcointalk）</a></p>
+    </div>
   </section>
 
   <section>
     <h2 data-i18n>値段を動かすのは何？</h2>
-    <p class="lede" data-i18n>値段は「欲しい人の多さ」と「出回る量」で動く。</p>
+    <p class="lede" data-i18n>値段は「買いたい人の多さ」と「出回る量の少なさ」で動く。4つのものを切り替え、スライダーや事件ボタンで試してみよう。</p>
     <div class="card">
       <div class="tlbtns" role="group" aria-label="ものの切り替え" data-i18n-label>
         <button type="button" data-item="stone" class="on" aria-pressed="true" data-i18n>ただの石ころ</button>
+        <button type="button" data-item="doodle" aria-pressed="false" data-i18n>世界に1枚の落書き</button>
         <button type="button" data-item="gold" aria-pressed="false" data-i18n>金（ゴールド）</button>
         <button type="button" data-item="btc" aria-pressed="false" data-i18n>ビットコイン</button>
       </div>
       <div class="sliders">
-        <label><span data-i18n>買いたい人の多さ</span><input type="range" id="slWant" min="0" max="100" value="10" aria-label="買いたい人の多さ" data-i18n-label></label>
-        <label><span data-i18n>出回る量の少なさ</span><input type="range" id="slScarce" min="0" max="100" value="20" aria-label="出回る量の少なさ" data-i18n-label></label>
+        <label>
+          <span class="sl-head"><span data-i18n>買いたい人の多さ</span><output id="valWant" for="slWant" class="sl-val">10</output></span>
+          <input type="range" id="slWant" min="0" max="100" value="10" aria-label="買いたい人の多さ" data-i18n-label>
+        </label>
+        <label>
+          <span class="sl-head"><span data-i18n>出回る量の少なさ</span><output id="valScarce" for="slScarce" class="sl-val">20</output></span>
+          <input type="range" id="slScarce" min="0" max="100" value="20" aria-label="出回る量の少なさ" data-i18n-label>
+        </label>
       </div>
       <div class="meterwrap">
         <div class="meterlabel" data-i18n>価格のイメージ</div>
@@ -34,9 +107,34 @@
       <div class="center"><button type="button" id="btnEvent" data-i18n>事件を起こす</button></div>
     </div>
   </section>
-  <section id="digital-gold">
+
+  <section>
     <h2 data-i18n>買う人は何に価値を感じている？</h2>
-    <p class="lede" data-i18n>金の需要も、材料より資産として持つための買いが大半を占める。</p>
+    <p class="lede" data-i18n>ビットコインを買う理由は人それぞれだが、よく挙げられるのは仕組みの4つの特徴だ。</p>
+    <div class="cols reasons">
+      <div class="card reason-card">
+        <b data-i18n>発行上限が決まっている</b>
+        <p data-i18n>最大2,100万枚。国や会社が都合で増やせない点に希少性を見る人がいる。</p>
+      </div>
+      <div class="card reason-card">
+        <b data-i18n>銀行なしで世界へ送れる</b>
+        <p data-i18n>ネットがあれば24時間、国境を越えて相手に直接送金できる。</p>
+      </div>
+      <div class="card reason-card">
+        <b data-i18n>誰にも止められにくい</b>
+        <p data-i18n>特定の運営者がおらず、口座凍結や検閲を受けにくい仕組み。</p>
+      </div>
+      <div class="card reason-card">
+        <b data-i18n>本物か誰でも確かめられる</b>
+        <p data-i18n>公開されたルールと台帳で、偽造がないか自分で検証できる。</p>
+      </div>
+    </div>
+    <p class="lede fact-note" data-i18n>将来の値上がりを期待して買う人も多い。こうした性質をどれくらい評価するかは人によって分かれる。</p>
+  </section>
+
+  <section id="digital-gold">
+    <h2 data-i18n>「実物がないから無価値」は本当？</h2>
+    <p class="lede" data-i18n>「金には実物があるから安心」と思われがちだが、金の需要も材料より「資産として持つため」の買いが大半を占める。</p>
     <div class="story-art" data-scene="value-gold"></div>
     <figure class="card gold-figure">
       <figcaption data-i18n>世界の金需要（2025年、重量ベース）</figcaption>
@@ -52,9 +150,9 @@
         <li class="gold-industry"><span data-i18n>工業・歯科用途</span><b>6.5%</b></li>
         <li class="gold-other"><span data-i18n>店頭取引ほか</span><b>0.1%</b></li>
       </ul>
-      <p class="hint"><span data-i18n>工業・歯科以外は93.5%。</span> <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025">World Gold Council・Metals Focus</a></p>
+      <p class="hint"><span data-i18n>工業・歯科以外は93.5%。宝飾品も資産として買われることが多い。</span> <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-full-year-2025">World Gold Council・Metals Focus</a></p>
     </figure>
-    <p class="lede fact-note" data-i18n>ただ、金は材料でもある。貯蓄買いが増えると工場の原価が上がる。</p>
+    <p class="lede fact-note" data-i18n>さらに、金は工業の材料でもある。貯蓄用の買いが増えて値上がりすると、材料を使う工場の原価も上がってしまう。</p>
     <figure class="card gold-figure">
       <figcaption data-i18n>もし鉄が貯蓄用に大量に買われたら？</figcaption>
       <ol class="gold-price-flow">
@@ -64,7 +162,22 @@
       </ol>
       <p class="hint"><span data-i18n>金でも、高値を受けて銅系材料へ替える動きが出た。</span> <a href="https://www.gold.org/goldhub/research/gold-demand-trends/gold-demand-trends-q3-2026/technology" data-i18n>World Gold Council（2026年7〜9月）</a></p>
     </figure>
-    <p class="lede fact-note" data-i18n>ビットコインは工場と材料を取り合わずに済む。価値はそのときの売買で決まる。</p>
+    <p class="lede fact-note" data-i18n>ビットコインを資産として買う場合、工場と材料を取り合わずに済む。その役割を金になぞらえて「デジタルゴールド」と呼ぶこともある。</p>
   </section>
 
-<div class="summary"><small data-i18n>一言まとめ</small><span data-i18n>交換保証がなくても、欲しい人がいて売買が成立すれば価格はつく</span></div>
+  <section>
+    <h2 data-i18n>価値がゼロになることはないの？</h2>
+    <p class="lede" data-i18n>買い手が支える仕組みだからこそ、価格が下がることも、理論上ゼロに近づくこともありうる。</p>
+    <div class="cols risk-grid">
+      <div class="card risk-card warn">
+        <span class="risk-tag" data-i18n>買い手が離れるとき</span>
+        <p data-i18n>仕組みに致命的な欠陥が見つかる、より便利な代替手段に人が移る、厳しい規制で売買できなくなる——こうしたことが起きれば価格は大きく下がりうる。</p>
+      </div>
+      <div class="card risk-card note-card">
+        <span class="risk-tag" data-i18n>裏付けの有無だけでは決まらない</span>
+        <p data-i18n>法定通貨も国の信用が崩れれば激しいインフレで価値を落とす。大事なのは「裏付け」という言葉ではなく、何が信用を支えていて何が崩れると危ないかを見ることだ。</p>
+      </div>
+    </div>
+  </section>
+
+<div class="summary"><small data-i18n>一言まとめ</small><span data-i18n>国や実物の裏付けがなくても、仕組みに価値を見る買い手と売り手がいれば価格はつく。同時に、価値を保証する人もいない。</span></div>
