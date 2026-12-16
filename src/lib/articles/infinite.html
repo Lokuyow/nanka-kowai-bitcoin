@@ -1,16 +1,25 @@
-<div class="answer" data-i18n-html>1 BTCを1億 satoshiに分けても、合計は1 BTCのまま。</div>
+<div class="answer" data-i18n-html>1 BTCを1億 satoshiに分けても、合計は1 BTCのまま。<br>「細かく分ける」ことと「新しく増やす」ことは別ものだ。</div>
 
   <section class="intro">
     <h2 data-i18n>そう思ってしまう理由</h2>
-    <p class="lede" data-i18n>satoshiで数えると数が1億倍に見えるが、1切れが小さくなるだけだ。</p>
+    <p class="lede" data-i18n>「1 BTCを1億個に分けられる」と聞くと、いくらでも数を増やせて上限に意味がないように思える。けれど増えているのは数え方の桁だけで、全体の量ではない。</p>
     <div class="story-art" data-scene="infinite-intro"></div>
   </section>
 
   <section>
     <h2 data-i18n>1 BTCを切り分けたときの合計</h2>
-    <p class="lede" data-i18n>何切れに分けても合計は1ホールのまま。スライダーで確かめよう。</p>
+    <p class="lede" data-i18n>何切れに分けても合計は1ホールのまま。ボタンやスライダーで1 satoshiまで切り分けて確かめよう。</p>
     <div class="card">
-      <label><span data-i18n>切り分ける数:</span> <b id="dvN">1切れ</b><input type="range" id="dvS" min="0" max="1000" value="0" step="125" aria-label="切り分ける数" data-i18n-label></label>
+      <div class="dvbtns" role="group" aria-label="切り分けのプリセット" data-i18n-label>
+        <button type="button" data-val="0" class="on" aria-pressed="true" data-i18n>1切れ</button>
+        <button type="button" data-val="250" aria-pressed="false" data-i18n>100切れ</button>
+        <button type="button" data-val="500" aria-pressed="false" data-i18n>1万切れ</button>
+        <button type="button" data-val="1000" aria-pressed="false" data-i18n>1億 (1 sat)</button>
+      </div>
+      <label class="dv-slider-label">
+        <span class="dv-slider-head"><span data-i18n>切り分ける数</span><b id="dvN">1切れ</b></span>
+        <input type="range" id="dvS" min="0" max="1000" value="0" step="125" aria-label="切り分ける数" data-i18n-label>
+      </label>
       <div class="dvscale"><span>1</span><span>100</span><span data-i18n>1万</span><span data-i18n>100万</span><span data-i18n>1億</span></div>
       <div class="center" style="margin-top:12px">
         <svg id="dvSvg" viewBox="0 0 260 260" width="260" height="260" role="img" aria-label="1 BTCを切り分ける円グラフ" data-i18n-label>
@@ -18,21 +27,168 @@
           <path id="dvWedge" fill="#ef9ab1" d="" style="display:none"/>
           <circle cx="130" cy="130" r="105" fill="none" stroke="#fffaf2" stroke-width="8" stroke-linecap="round" stroke-dasharray="1 13"/>
           <g id="dvLines" stroke="#ae6b7c" stroke-width="2"></g>
+          <line id="dvMicroSlice" x1="130" y1="130" x2="130" y2="18" stroke="#c44478" stroke-width="3" stroke-linecap="round" style="display:none"/>
           <circle cx="130" cy="130" r="112" fill="none" stroke="#ae6b7c" stroke-width="2"/>
+          <g id="dvZoom" class="dv-zoom-badge" style="display:none">
+            <rect x="38" y="109" width="184" height="42" rx="21"/>
+            <text id="dvZoomText" x="130" y="135" text-anchor="middle"></text>
+          </g>
         </svg>
       </div>
-      <p class="dvpiece"><span data-i18n>1切れ:</span> <b id="dvPiece">1 BTC</b></p>
-      <div class="dvtotal"><span data-i18n>合計:</span> <b>1 BTC</b><span data-i18n>（変わらない）</span></div>
-      <p class="dvcap" id="dvCap">まだ割っていない状態。1 BTCがまるごと1つ。スライダーを右に動かすと、1 satoshiまで分けられる。</p>
+      <div class="dvstats">
+        <div class="dvstat">
+          <span class="dvstat-lbl" data-i18n>1切れの大きさ</span>
+          <b id="dvPiece">1 BTC</b>
+          <small id="dvSat">100,000,000 sat</small>
+        </div>
+        <div class="dvstat">
+          <span class="dvstat-lbl" data-i18n>切り分けた数</span>
+          <b id="dvCountStat">1切れ</b>
+          <small id="dvScaleNote">1ホールそのまま</small>
+        </div>
+      </div>
+      <div class="dvtotal">
+        <div class="dvformula" id="dvFormula">1 BTC × 1 = 1 BTC</div>
+        <div class="dvsum"><span data-i18n>合計:</span> <b>1 BTC</b><span data-i18n>（変わらない）</span></div>
+      </div>
+      <p class="dvcap" id="dvCap" aria-live="polite">まだ割っていない状態。1 BTCがまるごと1つ。スライダーを右に動かすと、1 satoshiまで分けられる。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n>「分割」と「増発」は何が違う？</h2>
+    <p class="lede" data-i18n>発行上限が壊れるのは、全体が増やされて自分の取り分が薄まるときだ。同じ1 BTCを持って「分割」と「増発」を押し比べてみよう。</p>
+    <div class="card" id="dilCard">
+      <p class="dil-lead" data-i18n>スタート：全体 4 BTC のうち、あなたは 1 BTC（25%）を持っている</p>
+      <div class="dil-bar-wrap">
+        <div class="dil-bar" id="dilBar" role="img" aria-label="全体に占めるあなたの取り分のグラフ" data-i18n-label>
+          <span class="dil-seg dil-you" id="dilSegYou" style="width:25%"></span>
+          <span class="dil-seg dil-other" id="dilSegOther" style="width:75%"></span>
+          <span class="dil-seg dil-mint" id="dilSegMint" style="width:0%"></span>
+          <span class="dil-ticks" id="dilTicks" aria-hidden="true"></span>
+        </div>
+        <ul class="dil-legend">
+          <li class="leg-you"><span data-i18n>あなた</span></li>
+          <li class="leg-other"><span data-i18n>元の他人分</span></li>
+          <li class="leg-mint"><span data-i18n>新しく増発された分</span></li>
+        </ul>
+      </div>
+      <div class="dil-counts">
+        <div class="dil-stat">
+          <span class="dil-stat-lbl" data-i18n>あなたの手元</span>
+          <b id="dilMine">1 BTC</b>
+          <small id="dilMineSub">1単位 = 1 BTC</small>
+        </div>
+        <div class="dil-stat">
+          <span class="dil-stat-lbl" data-i18n>全体の供給</span>
+          <b id="dilTotal">4 BTC</b>
+          <small id="dilTotalSub">増発なし（計 4 BTC）</small>
+        </div>
+      </div>
+      <div class="dil-share-box" id="dilShareBox">
+        <span class="dil-share-label" data-i18n>あなたの取り分（割合）</span>
+        <span class="dil-share-right"><b id="dilShare">25.0%</b><span class="dil-badge" id="dilBadge">変化なし</span></span>
+      </div>
+      <div class="dil-actions">
+        <button type="button" id="btnSplit" class="dil-btn-split" data-i18n>10倍に細かく分ける（分割）</button>
+        <button type="button" id="btnMint" class="dil-btn-mint" data-i18n>新しく4 BTC増発する（増発）</button>
+        <button type="button" id="btnDilReset" class="dil-btn-reset" data-i18n disabled>最初に戻す</button>
+      </div>
+      <p class="dil-msg" id="dilMsg" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-i18n>身近なものも、分けても増えない</h2>
+    <p class="lede" data-i18n>単位を細かくしても総量が増えないのは、ビットコインだけの話ではない。</p>
+    <div class="card">
+      <table class="tbl split-compare">
+        <caption data-i18n>細かく分けても総量が変わらない例</caption>
+        <colgroup><col class="col-target"><col class="col-way"><col></colgroup>
+        <thead>
+          <tr>
+            <th scope="col" data-i18n>対象</th>
+            <th scope="col" data-i18n>分け方の例</th>
+            <th scope="col" data-i18n>総量は増える？</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row" data-i18n>金（ゴールド）</th>
+            <td data-i18n>1 kg → 1,000 g</td>
+            <td data-i18n>増えない（重さは同じ）</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n>株式（株式分割）</th>
+            <td data-i18n>1株 → 10株</td>
+            <td data-i18n>増えない（会社の持分は同じ）</td>
+          </tr>
+          <tr>
+            <th scope="row" data-i18n>法定通貨（両替）</th>
+            <td data-i18n>1万円 → 1円×1万枚</td>
+            <td data-i18n>増えない（新規発行は別）</td>
+          </tr>
+          <tr class="hl-row">
+            <th scope="row" data-i18n>ビットコイン</th>
+            <td data-i18n>1 BTC → 1億 satoshi</td>
+            <td data-i18n>増えない（上限は約2,100万 BTC）</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="hint" data-i18n>株の「株式分割」と、新株を出して1株の割合を薄める「増資」が違うように、ビットコインの「分割」と「増発」もまったく別ものだ。</p>
     </div>
   </section>
 
   <section>
     <h2 data-i18n>発行上限をsatoshiで数える</h2>
-    <p class="lede" data-i18n>約2,100万 BTCと約2,100兆 satoshiは同じ量を表す。</p>
+    <p class="lede" data-i18n>約2,100万 BTCと約2,100兆 satoshiは同じ量を表す。桁の大きさだけで見誤らないよう、正確な上限と1人あたりの目安も見ておこう。</p>
     <div class="story-art" data-scene="infinite-cap"></div>
-    <div class="card center" style="font-size:17px;font-weight:700">
-      <span data-i18n-html>約2,100万 BTC ＝ <span style="color:var(--color-secondary)">約2,100兆 satoshi</span></span>
+    <div class="card cap-card">
+      <div class="cap-eq">
+        <span data-i18n-html>約2,100万 BTC ＝ <span style="color:var(--color-secondary)">約2,100兆 satoshi</span></span>
+      </div>
+      <dl class="cap-facts">
+        <div>
+          <dt data-i18n>計算上の正確な上限</dt>
+          <dd><b class="num-exact">20,999,999.9769 BTC</b><span class="cap-sub">2,099,999,997,690,000 satoshi</span></dd>
+        </div>
+        <div>
+          <dt data-i18n>仮に80億人で均等に分けると</dt>
+          <dd><b data-i18n>1人あたり 約0.0026 BTC</b><span class="cap-sub" data-i18n>約262,500 satoshi</span></dd>
+        </div>
+        <div>
+          <dt data-i18n>ぴったり2,100万枚にならない理由</dt>
+          <dd data-i18n>約4年ごとの半減期に1 satoshi未満を切り捨てて計算するため、33回の半減期で新規発行が0になり、2,100万 BTCをわずかに下回る。</dd>
+        </div>
+      </dl>
     </div>
   </section>
-<div class="summary"><small data-i18n>一言まとめ</small><span data-i18n>単位を細かくしても、発行上限の量は変わらない</span></div>
+
+  <section>
+    <h2 data-i18n>そもそも無限に割れるの？ なぜ細かく割れる？</h2>
+    <p class="lede" data-i18n>実は、ビットコインは無限に割れるわけではない。最小単位のルールと、細かく割れる設計にされた理由を押さえておこう。</p>
+    <div class="cols nuance-grid">
+      <div class="card nuance-card">
+        <span class="nuance-tag" data-i18n>最小単位のルール</span>
+        <b data-i18n>無限ではなく 1 satoshi まで</b>
+        <p data-i18n>ブロックチェーン上の残高は satoshi の整数で記録される。オンチェーンでは 1 satoshi（0.00000001 BTC）より小さくは分けられない。</p>
+      </div>
+      <div class="card nuance-card">
+        <span class="nuance-tag" data-i18n>実用上の下限</span>
+        <b data-i18n>小さすぎると送金コストが上回る</b>
+        <p data-i18n>数百 satoshi 以下のごく少額は「ダスト」と呼ばれ、送金手数料の方が高くなりやすいため、標準ノードでは中継されない目安がある。</p>
+      </div>
+      <div class="card nuance-card">
+        <span class="nuance-tag" data-i18n>さらに細かくする仕組み</span>
+        <b data-i18n>単位を細かくしても希少性は同じ</b>
+        <p data-i18n>第2層のライトニングネットワークでは内部計算に 1/1,000 satoshi を使う。将来さらに細かい単位が導入されても、総量や取り分の割合は増えない。</p>
+      </div>
+      <div class="card nuance-card">
+        <span class="nuance-tag" data-i18n>設計の理由</span>
+        <b data-i18n>上限を守りながら使い続けるため</b>
+        <p data-i18n>1 BTC 単位でしか扱えないと、値上がりしたときに少額の買い物に使えなくなる。細かく割れることは上限を壊す弱点ではなく、上限を保つための工夫だ。</p>
+      </div>
+    </div>
+  </section>
+
+<div class="summary"><small data-i18n>一言まとめ</small><span data-i18n>単位を細かく分ける「分割」と、全体を増やす「増発」は別もの。1 BTCを1億 satoshiに分けても、発行上限と自分の取り分は変わらない。</span></div>

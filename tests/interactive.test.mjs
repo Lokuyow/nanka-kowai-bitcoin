@@ -166,3 +166,50 @@ test('図解: /price/ の裁定手数料表示と言語切替時の取引所名�
     await isoContext.close();
   }
 });
+
+test('図解: /infinite/ のプリセット切替と分割・増発シミュレーターが日英で正しく動く', async () => {
+  const { page, errors } = await openPage(context, server.base + 'infinite/');
+  try {
+    await page.locator('.dvbtns button[data-val="1000"]').click();
+    assert.equal(await page.locator('#dvS').inputValue(), '1000');
+    const progress = await page.locator('#dvS').evaluate((el) => parseFloat(el.style.getPropertyValue('--range-progress')));
+    assert.equal(progress, 100);
+    assert.equal(await page.locator('#dvPiece').textContent(), '0.00000001 BTC');
+    assert.match(await page.locator('#dvSat').textContent(), /1 satoshi/);
+    assert.match(await page.locator('#dvFormula').textContent(), /100,000,000 = 1 BTC/);
+
+    assert.equal(await page.locator('#dilShare').textContent(), '25.0%');
+    assert.equal(await page.locator('#btnDilReset').isDisabled(), true);
+
+    await page.locator('#btnSplit').click();
+    assert.equal(await page.locator('#dilMine').textContent(), '10 単位');
+    assert.equal(await page.locator('#dilTotal').textContent(), '40 単位');
+    assert.equal(await page.locator('#dilShare').textContent(), '25.0%');
+
+    await page.locator('#btnMint').click();
+    assert.equal(await page.locator('#dilShare').textContent(), '12.5%');
+    assert.equal(await page.locator('#dilShareBox').evaluate((el) => el.classList.contains('diluted')), true);
+
+    await page.locator('#btnSplit').click();
+    assert.equal(await page.locator('#dilShare').textContent(), '12.5%');
+
+    await page.locator('.lang-toggle').click();
+    await page.locator('html[lang="en"]').waitFor();
+    assert.equal(await page.locator('#dilShare').textContent(), '12.5%');
+    const hasJapanese = /[\u3040-\u30ff\u4e00-\u9fff]/;
+    const dilText = await page.locator('#dilCard').innerText();
+    const capText = await page.locator('#dvCap').innerText();
+    assert.equal(hasJapanese.test(dilText), false, `英語切替後に #dilCard に日本語が残らないこと: ${dilText}`);
+    assert.equal(hasJapanese.test(capText), false, `英語切替後に #dvCap に日本語が残らないこと: ${capText}`);
+
+    await page.locator('#btnDilReset').click();
+    assert.equal(await page.locator('#dilShare').textContent(), '25.0%');
+    assert.equal(await page.locator('#dilMine').textContent(), '1 BTC');
+    assert.equal(await page.locator('#dilTotal').textContent(), '4 BTC');
+    assert.equal(await page.locator('#btnDilReset').isDisabled(), true);
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+});
+

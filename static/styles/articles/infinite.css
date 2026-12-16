@@ -1,7 +1,124 @@
+/* 1 BTC 切り分けスライダー・プリセット */
+.dvbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-bottom:14px}
+.dvbtns button{padding:8px 13px;min-height:44px;max-width:100%;font-size:13.5px;background:#fff;color:var(--ink);border:1px solid var(--line)}
+.dvbtns button.on{background:var(--color-secondary-bg);border-color:var(--color-secondary);color:var(--color-secondary);font-weight:700}
+:root[data-theme="dark"] .dvbtns button:not(.on){background:#2a2c31}
+
+.dv-slider-label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.dv-slider-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.dv-slider-head b{font-size:16px;color:var(--color-secondary);font-variant-numeric:tabular-nums}
 .dvscale{display:flex;justify-content:space-between;font-size:12px;color:var(--sub);padding:0 2px}
-.dvcap{font-size:14px;min-height:3.2em;margin:12px 0 0}
-.dvpiece{font-size:15px;margin:14px 0 0}
-.dvtotal{margin-top:10px;border:2px solid var(--color-primary);border-radius:12px;padding:10px;
-    font-size:17px;font-weight:700;text-align:center;background:#efefec}
-.dvtotal b{color:var(--color-secondary)}
+
 #dvSvg{max-width:100%;height:auto;touch-action:pan-y}
+.dv-zoom-badge rect{fill:var(--card);stroke:var(--color-secondary);stroke-width:2}
+.dv-zoom-badge text{fill:var(--color-secondary);font-size:14px;font-weight:700;font-variant-numeric:tabular-nums}
+
+.dvstats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:14px}
+.dvstat,.dil-stat{display:flex;flex-direction:column;gap:3px;min-width:0;padding:10px 12px;
+    border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+:root[data-theme="dark"] .dvstat,:root[data-theme="dark"] .dil-stat{background:#2a2c31}
+.dvstat-lbl,.dil-stat-lbl{font-size:12px;color:var(--sub);font-weight:700}
+.dvstat b,.dil-stat b{font-size:16px;line-height:1.35;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dvstat small,.dil-stat small{font-size:12.5px;color:var(--color-secondary);font-weight:600;line-height:1.35;
+    font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+.dvtotal{margin-top:10px;border:2px solid var(--color-primary);border-radius:12px;padding:11px 12px;
+    text-align:center;background:#efefec}
+.dvformula{font-size:13px;color:var(--sub);font-weight:600;font-variant-numeric:tabular-nums;
+    margin-bottom:4px;overflow-wrap:anywhere}
+.dvsum{font-size:17px;font-weight:700}
+.dvtotal b{color:var(--color-secondary)}
+.dvcap{font-size:14px;min-height:3.2em;margin:12px 0 0;line-height:1.65}
+
+/* 分割 vs 増発 シミュレーター */
+.dil-lead{margin:0 0 12px;font-size:14px;font-weight:700;text-align:center}
+.dil-bar-wrap{margin-bottom:14px}
+.dil-bar{position:relative;display:flex;height:32px;border-radius:10px;overflow:hidden;
+    background:#e5e5e0;border:1px solid var(--line)}
+:root[data-theme="dark"] .dil-bar{background:#32343b}
+.dil-seg{height:100%;transition:width .35s ease}
+.dil-you{background:var(--color-primary)}
+.dil-other{background:#d4d4cc}
+:root[data-theme="dark"] .dil-other{background:#434650}
+.dil-mint{background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--red) 30%,var(--card)),
+    color-mix(in srgb,var(--red) 30%,var(--card)) 6px,color-mix(in srgb,var(--red) 14%,var(--card)) 6px,
+    color-mix(in srgb,var(--red) 14%,var(--card)) 12px)}
+.dil-mint.active{box-shadow:inset 2px 0 0 var(--red)}
+.dil-ticks{position:absolute;inset:0;pointer-events:none;
+    background-image:linear-gradient(to right,rgba(255,255,255,0.65) 1px,transparent 1px);
+    background-repeat:repeat-x;transition:opacity .25s ease}
+:root[data-theme="dark"] .dil-ticks{background-image:linear-gradient(to right,rgba(23,24,27,0.55) 1px,transparent 1px)}
+
+.dil-legend{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 14px;
+    list-style:none;margin:10px 0 0;padding:0;font-size:12.5px;color:var(--sub)}
+.dil-legend li{display:inline-flex;align-items:center;gap:6px}
+.dil-legend li::before{content:"";width:10px;height:10px;border-radius:2px;flex:none}
+.dil-legend .leg-you::before{background:var(--color-primary)}
+.dil-legend .leg-other::before{background:#d4d4cc}
+:root[data-theme="dark"] .dil-legend .leg-other::before{background:#434650}
+.dil-legend .leg-mint::before{background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--red) 45%,var(--card)),
+    color-mix(in srgb,var(--red) 45%,var(--card)) 3px,color-mix(in srgb,var(--red) 18%,var(--card)) 3px,
+    color-mix(in srgb,var(--red) 18%,var(--card)) 6px);border:1px solid color-mix(in srgb,var(--red) 55%,transparent)}
+
+.dil-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.dil-share-box{margin-top:10px;padding:12px 14px;border-radius:12px;border:2px solid var(--green);
+    background:color-mix(in srgb,var(--green) 8%,var(--card));
+    display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.dil-share-box.diluted{border-color:var(--red);background:color-mix(in srgb,var(--red) 8%,var(--card))}
+.dil-share-label{font-size:14px;font-weight:700}
+.dil-share-right{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
+#dilShare{font-size:22px;font-weight:900;font-variant-numeric:tabular-nums;color:var(--green)}
+.dil-share-box.diluted #dilShare{color:var(--red)}
+.dil-badge{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;
+    background:var(--card);color:var(--green);border:1px solid color-mix(in srgb,var(--green) 40%,transparent)}
+.dil-share-box.diluted .dil-badge{color:var(--red);border-color:color-mix(in srgb,var(--red) 40%,transparent)}
+
+.dil-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:14px}
+.dil-actions button{min-height:44px;max-width:100%;font-size:13.5px;font-weight:700;padding:10px 14px;white-space:normal}
+.dil-btn-split{background:var(--color-secondary);color:var(--card)}
+.dil-btn-mint{background:var(--card);color:var(--red);border:1.5px solid var(--red)}
+.dil-btn-reset{background:transparent;color:var(--sub);border:1px solid var(--line);font-weight:600}
+.dil-actions button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.dil-msg{font-size:14px;min-height:3.6em;margin:12px 0 0;line-height:1.65}
+
+/* 身近なもの比較テーブル */
+.split-compare{width:100%;table-layout:fixed;font-size:13.5px}
+.split-compare .col-target{width:28%}
+.split-compare .col-way{width:33%}
+.split-compare :is(th,td){overflow-wrap:anywhere;hyphens:auto}
+.split-compare caption{text-align:left;font-weight:700;margin-bottom:8px;font-size:14px}
+.split-compare tr.hl-row th,.split-compare tr.hl-row td{background:var(--color-secondary-bg)}
+.split-compare tr.hl-row th{color:var(--color-secondary)}
+
+/* 発行上限カード */
+.cap-card .cap-eq{text-align:center;font-size:17px;font-weight:700;
+    padding-bottom:14px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.cap-facts{margin:0;display:grid;gap:12px}
+.cap-facts dt{font-size:12.5px;color:var(--sub);font-weight:700}
+.cap-facts dd{margin:2px 0 0;font-size:14.5px;line-height:1.55}
+.num-exact{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cap-sub{display:block;font-size:13px;color:var(--color-secondary);font-weight:700;
+    font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+
+/* 最小単位・設計理由カード */
+.cols.nuance-grid{margin-top:12px}
+.nuance-card{margin-top:0;padding:15px 16px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.nuance-tag{font-size:11.5px;font-weight:700;border-radius:999px;padding:2px 10px;
+    background:var(--color-secondary-bg);color:var(--color-secondary)}
+.nuance-card b{font-size:15px;line-height:1.4}
+.nuance-card p{margin:0;font-size:14px;line-height:1.6}
+
+@media(max-width:520px){
+    .split-compare{font-size:12px}
+    .split-compare :is(th,td){padding:6px 5px}
+  }
+@media(max-width:440px){
+    .dvstats{grid-template-columns:1fr}
+  }
+@media(max-width:380px){
+    .split-compare{font-size:11px}
+    .dil-counts{grid-template-columns:1fr}
+  }
+@media(prefers-reduced-motion:reduce){
+    .dil-seg,.dil-ticks{transition:none}
+  }

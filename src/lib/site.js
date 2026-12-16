@@ -164,8 +164,8 @@ export const LAYERS = [
         navTitle: "分割",
         heading: "小さく割れるなら<br>上限なんてないじゃん？",
         cardAnswer: "切り分けても量は同じ",
-        description: "ビットコインはsatoshiに小さく分割できるのに発行上限があるのはなぜ？ 1 BTCと1億satoshiの関係や希少性をピザの図解で確かめる。",
-        shareEn: { title: "If it can be split into tiny pieces, there's no real cap, right?", text: "If one bitcoin splits into 100 million satoshis, why is it still scarce? Explore divisibility versus supply inflation with an interactive diagram." },
+        description: "ビットコインはsatoshiに小さく分割できるのに発行上限があるのはなぜ？ 1 BTCの分割と増発の違い、最小単位の仕組みを図解で確かめる。",
+        shareEn: { title: "If it can be split into tiny pieces, there's no real cap, right?", text: "If one bitcoin splits into 100 million satoshis, why is it still scarce? Compare divisibility with supply inflation in interactive diagrams." },
         related: ["satoshi", "limit", "future"]
       },
       {
