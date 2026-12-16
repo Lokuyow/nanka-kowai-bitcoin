@@ -8,6 +8,7 @@
   import PageHead from './PageHead.svelte';
   import Share from './Share.svelte';
   import SiteHeader from './SiteHeader.svelte';
+  import { ghostWear } from './scenes.js';
   import { homeStructuredData } from './structured-data.js';
 
   let { lang = 'ja' } = $props();
@@ -66,12 +67,16 @@
       </div>
       <p class="subtitle" data-i18n>ネットやSNSで見たビットコインの話、どこまで本当？</p>
       <p class="lede" data-i18n>ビットコインの「こわい」をひとつずつ解きほぐす</p>
-      <!-- 小さなおばけが、よく聞く「こわい」を吹き出しで順番に話す。吹き出しはその話へのリンク -->
-      <div class="hero-talk">
-        <svg class="hero-talk-ghost" viewBox="18 10 74 82" aria-hidden="true">
+      <!-- 小さなおばけが、よく聞く「こわい」を吹き出しで順番に話す。問いに合わせて衣装も切り替わる -->
+      <div class="hero-talk" data-talk="scam">
+        <svg class="scene hero-talk-ghost" viewBox="18 10 74 82" aria-hidden="true">
           <path class="body" d="M22 78C21 55 24 30 38 20 47 13 60 14 66 24 71 33 70 46 73 56 76 66 81 72 86 76 88 78 87 80 84 81 79 83 74 83 70 82 66 81 64 84 63 87 62 90 58 90 54 89 48 87 42 86 37 88 32 90 26 89 23 85 22 83 22 81 22 78Z" />
           <ellipse class="eye" cx="40" cy="37" rx="4" ry="5" transform="rotate(-10 40 37)" />
           <ellipse class="eye" cx="55" cy="39" rx="3.8" ry="5" transform="rotate(8 55 39)" />
+          <path class="eye" d="M44.5 47.5Q48.5 48.5 52 48 52.2 52.2 48.3 52.6 44.7 52.4 44.5 47.5Z" />
+          <g class="talk-wear wear-scam">{@html ghostWear('sunglasses').front}</g>
+          <g class="talk-wear wear-ceo">{@html ghostWear('tophat').front}</g>
+          <g class="talk-wear wear-price">{@html ghostWear('sweat').front}</g>
         </svg>
         <a class="hero-q" id="heroQ" href={articlePath('scam')}>
           <span class="hero-q-label" data-i18n>よく聞く「こわい」</span>
@@ -139,10 +144,9 @@
         <g class="float">
           <g transform="translate(88 48) scale(.62)">
             <path class="gb" d="M22 78C21 55 24 30 38 20 47 13 60 14 66 24 71 33 70 46 73 56 76 66 81 72 86 76 88 78 87 80 84 81 79 83 74 83 70 82 66 81 64 84 63 87 62 90 58 90 54 89 48 87 42 86 37 88 32 90 26 89 23 85 22 83 22 81 22 78Z" />
-            <ellipse class="ge" cx="40" cy="37" rx="4" ry="5" transform="rotate(-10 40 37)" />
-            <ellipse class="ge" cx="55" cy="39" rx="3.8" ry="5" transform="rotate(8 55 39)" />
-            <path class="ge" d="M43.5 46.5Q48.5 47.8 53 47.2 53.2 53 48.3 53.6 43.8 53.3 43.5 46.5Z" />
+            <path fill="none" stroke="var(--ghost-eye)" stroke-width="2.6" stroke-linecap="round" d="M35.5 38q4.5-5.8 9 0M50.5 40q4.5-5.8 9 0M43 48q5 4 10 0" />
             <path class="gb" d="M80 34c6-4 11 0 10 6-1 5-7 7-11 3-3-3-2-7 1-9Z" />
+            {@html ghostWear('bowtie').front}
           </g>
         </g>
         <path class="af tw" d="M146 34l1.4 3.8 3.8 1.4-3.8 1.4-1.4 3.8-1.4-3.8-3.8-1.4 3.8-1.4z" />

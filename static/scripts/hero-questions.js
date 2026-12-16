@@ -18,6 +18,7 @@
     const en = document.documentElement.lang === 'en';
     text.textContent = en ? q.en : q.ja;
     box.setAttribute('href', base + (en ? 'en/' : '') + q.slug + '/');
+    box.parentElement?.setAttribute('data-talk', q.slug);
   }
 
   render();

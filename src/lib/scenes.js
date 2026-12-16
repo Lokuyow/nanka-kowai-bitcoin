@@ -13,56 +13,112 @@ const GHOST_PAW =
 
 // 各話のおばけに衣装・表情を付け、全話同じ見た目にならないようにする。
 // 座標はおばけ本体（GHOST_BODY）のローカル座標。mid は目の下、front は最前面に描く。
-const NS = ' vector-effect="non-scaling-stroke"';
+const NS = ' vector-effect="non-scaling-stroke" stroke-linejoin="round" stroke-linecap="round"';
+const NS_THIN = ' vector-effect="non-scaling-stroke" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"';
 const EYE = 'fill="var(--ghost-eye)"';
-const ELINE = `fill="none" stroke="var(--ghost-eye)" stroke-width="2" stroke-linecap="round"${NS}`;
+const ELINE = 'fill="none" stroke="var(--ghost-eye)" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"';
 const WEAR = {
-  sunglasses: { front: `<path ${EYE} d="M32 32h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM50 33h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z"/><path ${ELINE} d="M46 35q2-2 4 0M32 33l-6-2"/>` },
-  tophat: { front: `<rect class="ac"${NS} x="40" y="-8" width="26" height="22" rx="2" transform="rotate(-6 53 6)"/><rect class="hl"${NS} x="40.5" y="8" width="25" height="4" transform="rotate(-6 53 10)"/><rect class="ac"${NS} x="32" y="14" width="42" height="5" rx="2.5" transform="rotate(-6 53 16)"/>` },
-  sweat: { eyes: 'wide', front: `<path class="hl"${NS} d="M72 20q5 7 0 10.5q-5-3.5 0-10.5z"/>` },
-  hood: { front: `<path class="ac"${NS} d="M27 44C24 22 38 9 53 10 68 11 75 26 72 46 67 33 60 26 50 26 40 26 32 32 27 44Z"/>` },
-  cap: { front: `<path class="ac"${NS} d="M35 25a18 13 0 0 1 35 0z"/><path class="ac"${NS} d="M68 24q12-1 17 4h-17z"/><circle class="af" cx="52" cy="12.5" r="2"/>` },
-  bowtie: { front: `<path class="ac"${NS} d="M41 55l11 6-11 6zM63 55l-11 6 11 6z"/><circle class="af" cx="52" cy="61" r="3"/>` },
-  ninja: { mid: `<path class="ac"${NS} d="M30 30q22-6 41 0l1 13q-21-5-43 0z"/><path class="ac"${NS} d="M30 33l-12-6 2 8-8 2 18 1"/>` },
-  deerstalker: { eyes: 'dot', front: `<path class="ac"${NS} d="M33 25q2-16 20-16t19 17q-19-6-39-1z"/><path class="ac"${NS} d="M33 25l-7 4 9 0zM72 26l8 3-9 1z"/><path class="nl"${NS} d="M52 9v4"/>` },
-  hardhat: { front: `<path class="ac"${NS} d="M33 26a20 16 0 0 1 39 0z"/><rect class="ac"${NS} x="29" y="24" width="47" height="5" rx="2.5"/><circle class="hl"${NS} cx="52" cy="18" r="4"/>` },
-  antenna: { eyes: 'dot', front: `<path class="al"${NS} d="M53 15l2-12"/><circle class="af" cx="55.5" cy="2" r="3.5"/><path class="al"${NS} d="M62 4q4 3 0 7M48 3q-4 4 0 7"/>` },
-  plaster: { eyes: 'wide', front: `<rect class="nf"${NS} x="50" y="16" width="20" height="7" rx="3" transform="rotate(35 60 19.5)"/><rect class="nf"${NS} x="50" y="16" width="20" height="7" rx="3" transform="rotate(-35 60 19.5)"/>` },
-  tulip: { front: `<path class="nl"${NS} d="M52 14q-1-6 2-11"/><path class="nl"${NS} d="M53 9q5-4 8-1-4 3-8 1z"/><path class="ac"${NS} d="M47-10q2 9 7 9t6-9l-3 3-3-5-3 5z"/>` },
-  party: { front: `<path class="ac"${NS} d="M42 19l11-26 13 27z"/><path class="nl"${NS} d="M46 11l15 1M49 3l9 1"/><circle class="af" cx="53" cy="-8" r="3.5"/>` },
-  mortarboard: { front: `<path class="ac"${NS} d="M40 18v6q13 5 26 0v-6z"/><path class="ac"${NS} d="M29 14l24-9 24 9-24 8z"/><path class="al"${NS} d="M53 13l18 3v11"/><circle class="af" cx="71" cy="28" r="2.5"/>` },
-  sprout: { eyes: 'happy', front: `<path class="nl"${NS} d="M52 14v-10"/><path class="ac"${NS} d="M52 6q-10 2-13-7 10-1 13 7zM52 4q8-8 15-3-7 7-15 3z"/>` },
-  horns: { front: `<path class="ac"${NS} d="M38 22q-8-7-4-17 5 8 10 12z"/><path class="ac"${NS} d="M61 18q6-8 3-17-6 6-8 13z"/>` },
-  glasses: { front: `<circle ${ELINE} cx="40" cy="37" r="7.5"/><circle ${ELINE} cx="55.5" cy="39" r="7.5"/><path ${ELINE} d="M47.5 37.5h0.5M32.5 36l-6-2"/>` },
-  monocle: { front: `<circle fill="none" stroke="var(--color-secondary)" stroke-width="2.2"${NS} cx="55" cy="39" r="7.5"/><path class="al"${NS} d="M61 44q4 10-2 18"/>` },
-  crown: { front: `<path class="ac"${NS} d="M38 21l-3-15 9 7 8-12 8 12 9-7-3 15q-14-4-28 0z"/><circle class="af" cx="44" cy="13" r="1.8"/><circle class="af" cx="52" cy="8" r="2"/><circle class="af" cx="60" cy="13" r="1.8"/>` },
-  scarf: { eyes: 'happy', front: `<path class="ac"${NS} d="M27 54q25 9 47 1l2 8q-25 9-50-1z"/><path class="ac"${NS} d="M33 58l-14 14 8 2 12-12z"/>` },
-  ribbon: { front: `<path class="ac"${NS} d="M62 20l-12-8v14zM62 20l12-10 1 16z"/><circle class="af" cx="62" cy="20" r="3"/>` },
-  halo: { eyes: 'happy', front: `<ellipse fill="none" stroke="var(--color-secondary)" stroke-width="2.5"${NS} cx="52" cy="2" rx="15" ry="4.5"/>` },
-  headphones: { front: `<path fill="none" stroke="var(--ghost-line)" stroke-width="3.5"${NS} d="M27 38Q26 10 52 9 76 10 73 40"/><rect class="ac"${NS} x="21" y="31" width="10" height="16" rx="5"/><rect class="ac"${NS} x="69" y="33" width="10" height="16" rx="5"/>` },
+  sunglasses: {
+    front: `<g transform="rotate(6 47.5 38)"><path ${EYE} d="M31.5 34h13.8v4.2a6.6 6.6 0 0 1-6.9 6.6 6.6 6.6 0 0 1-6.9-6.6zM49 34h13.8v4.2a6.6 6.6 0 0 1-6.9 6.6 6.6 6.6 0 0 1-6.9-6.6z"/><path ${ELINE} d="M45.3 35.6q1.9-1.5 3.7 0M26.5 35.2h5.2M62.8 35.2l6.8-.5"/></g>`,
+  },
+  tophat: {
+    front: `<g transform="rotate(4 50 21.5)"><path class="ac"${NS} d="M39 18.5L37.5-1.5Q50-4 62.5-1.5L61 18.5z"/><path class="hl"${NS_THIN} d="M38.6 12.5h22.8l-.4 6H39z"/><rect class="ac"${NS} x="30" y="17.2" width="40" height="5" rx="2.5"/></g>`,
+  },
+  sweat: {
+    front: `<path ${ELINE} d="M33 30.8q4.2-.8 7.5-3.6M53.8 28.6q3.2 2.8 7.5 3.6"/><path class="hl"${NS_THIN} d="M70 18.5C73.2 23.2 74.2 26 73.8 28.4a3.8 3.8 0 1 1-7.6 0c-.4-2.4.6-5.2 3.8-9.9z"/>`,
+  },
+  fedora: {
+    front: `<g transform="rotate(4 50 22)"><path class="ac"${NS} d="M34.8 21.2C36.2 9.5 41.2 6 45.6 8Q50 9.8 54.4 8C58.8 6 63.8 9.5 65.2 21.2z"/><path class="hl"${NS_THIN} d="M35.2 16.4h29.6l.4 4.8H34.8z"/><path class="ac"${NS} d="M26 20.6Q50 24 74 20.6Q72 25 50 25.8Q28 25 26 20.6z"/></g>`,
+  },
+  cap: {
+    front: `<g transform="rotate(4 50 22)"><path class="ac"${NS} d="M33.5 21.8C33.5 8.2 66.5 8.2 66.5 21.8Q50 23.5 33.5 21.8z"/><path class="al"${NS_THIN} d="M45 9.8C42 13.2 41.5 17.4 42 22.2"/><path class="hl"${NS} d="M62.5 18.5C71.5 18 78.5 20.5 79.5 23.2 73.5 24.6 66 23.6 60.5 21.8z"/><circle class="af" cx="50" cy="8.4" r="2"/></g>`,
+  },
+  bowtie: {
+    front: `<path class="ac"${NS} d="M48.5 61L38.5 55.5Q36 55 36 58v6q0 3 2.5 2.5zM48.5 61l10-5.5Q61 55 61 58v6q0 3-2.5 2.5z"/><rect class="hl"${NS_THIN} x="45.8" y="57.8" width="5.4" height="6.4" rx="2.2"/>`,
+  },
+  ninja: {
+    front: `<path class="ac"${NS} d="M31 24.2C25 20.8 19.8 21.8 18 24.8c4 1.6 8 2.2 13 1.8zM31 26.2c-6 1.2-10 4.2-11 7.6 4.5-.8 8-3.2 11-5.6z"/><path class="ac"${NS} d="M32.2 21.6Q50 24.2 66.5 22.8l1.6 6.2Q50 30.8 30.2 28z"/><rect class="hl"${NS_THIN} x="44" y="23" width="12" height="5.4" rx="1.6" transform="rotate(2 50 25.7)"/>`,
+  },
+  deerstalker: {
+    front: `<g transform="rotate(4 50 22)"><path class="ac"${NS} d="M34 21.5C34 7.5 66 7.5 66 21.5z"/><path class="al"${NS_THIN} d="M50 8.5v13"/><path class="hl"${NS} d="M25.5 22.8Q29.5 19 36 20.8h28q6.5-1.8 10.5 2-5.5 1.8-10.8-.2Q50 24 36.3 22.6q-5.3 2-10.8.2z"/><path class="ac"${NS_THIN} d="M50 8.4c-3.5-3-6.2-1.6-5.3.6.9 1.3 3.5.4 5.3-.6 1.8 1 4.4 1.9 5.3.6.9-2.2-1.8-3.6-5.3-.6z"/></g>`,
+  },
+  hardhat: {
+    front: `<g transform="rotate(4 50 22)"><path class="ac"${NS} d="M34 21C34 8.2 66 8.2 66 21z"/><path class="hl"${NS_THIN} d="M44.5 9.8c3.2-2.2 7.8-2.2 11 0L54.8 20.5h-9.6z"/><rect class="ac"${NS} x="29.5" y="19.5" width="41" height="4.8" rx="2.4"/></g>`,
+  },
+  visor: {
+    mid: `<g transform="rotate(6 47.5 37.8)"><path fill="var(--color-secondary-bg)" d="M28.5 31.6Q47.5 29.6 66.5 31.6q1 11.2-10 12.2l-6.2-2.8q-2.8-1.2-5.6 0l-6.2 2.8q-11-1-10-12.2z"/></g>`,
+    front: `<g transform="rotate(6 47.5 37.8)"><rect class="ac"${NS_THIN} x="24.5" y="33.8" width="4.8" height="6.8" rx="2"/><rect class="ac"${NS_THIN} x="65.7" y="33.8" width="4.8" height="6.8" rx="2"/><path class="al"${NS} d="M28.5 31.6Q47.5 29.6 66.5 31.6q1 11.2-10 12.2l-6.2-2.8q-2.8-1.2-5.6 0l-6.2 2.8q-11-1-10-12.2z"/></g>`,
+  },
+  plaster: {
+    front: `<g transform="translate(59 22) rotate(26)"><rect class="ac"${NS_THIN} x="-10" y="-4" width="20" height="8" rx="4"/><rect class="hl"${NS_THIN} x="-3.6" y="-4" width="7.2" height="8" rx="1"/></g>`,
+  },
+  tulip: {
+    front: `<path class="hl"${NS_THIN} d="M50 15.6c-5.8-.3-10.2-3.4-9-6.2 3.4-.2 7.3 2.5 9 6.2zm0 0c5.8-.3 10.2-3.4 9-6.2-3.4-.2-7.3 2.5-9 6.2z"/><path class="al"${NS_THIN} d="M50 15.5V9"/><path class="ac"${NS} d="M50 10c-6.8 0-8.6-5.4-6.8-10.2l4.3 4L50-.8l2.5 4.6 4.3-4C58.6 4.6 56.8 10 50 10z"/>`,
+  },
+  party: {
+    front: `<g transform="rotate(5 50 21)"><path class="ac"${NS} d="M38.5 20.2L50-4l11.5 24.2Q50 22.8 38.5 20.2z"/><path class="al"${NS_THIN} d="M42 13Q50 14.8 58 13M45.4 5.8Q50 7 54.6 5.8"/><circle class="hl"${NS_THIN} cx="50" cy="-5" r="3.3"/></g>`,
+  },
+  mortarboard: {
+    front: `<g transform="rotate(4 50 20.5)"><path class="ac"${NS} d="M37.5 16.5v6q12.5 3.8 25 0v-6z"/><path class="ac"${NS} d="M27 14L50 6.5 73 14 50 21.5z"/><circle class="af" cx="50" cy="14" r="1.8"/><path class="al"${NS_THIN} d="M50 14l17 3v9"/><circle class="af" cx="67" cy="27" r="2.2"/></g>`,
+  },
+  sprout: {
+    eyes: 'happy',
+    front: `<path class="al"${NS_THIN} d="M50 15.6V8.4"/><path class="ac"${NS} d="M50 8.6C48 2 40-.8 37 4.2c2 5.4 8.5 5.4 13 4.4zm0 0C52 2 60-.8 63 4.2c-2 5.4-8.5 5.4-13 4.4z"/>`,
+  },
+  horns: {
+    front: `<path class="ac"${NS} d="M36.5 21.2C32 16 32 9 35.5 5c2 5 4.5 9 8.5 11.8q-4.2 1.8-7.5 4.4zM63.8 21.1C68 16 68 9 64.5 5.5c-2 5-4.5 8.5-8 10.9q4 1.8 7.3 4.7z"/>`,
+  },
+  glasses: {
+    front: `<circle ${ELINE} cx="39.8" cy="37" r="6.3"/><circle ${ELINE} cx="55.2" cy="39" r="6.3"/><path ${ELINE} d="M46 37.3q1.6-1.6 3.1.3M26.5 35.5l7 .8M61.5 39.5l8-1.2"/>`,
+  },
+  monocle: {
+    mid: '<circle fill="var(--color-secondary-bg)" cx="55" cy="39" r="6.5"/>',
+    front: `<circle fill="none" stroke="var(--color-secondary)" stroke-width="1.7"${NS} cx="55" cy="39" r="6.5"/><path class="al"${NS_THIN} d="M61.5 40.2q3 8.5-2 16"/>`,
+  },
+  crown: {
+    front: `<g transform="rotate(4 50 21.5)"><path class="ac"${NS} d="M35.8 21.2L34 8.2l8.8 6.5L50 5.5l7.2 9.2L66 8.2l-1.8 13q-14.2 2.4-28.4 0z"/><circle class="af" cx="34" cy="7" r="1.8"/><circle class="af" cx="50" cy="4.4" r="2"/><circle class="af" cx="66" cy="7" r="1.8"/></g>`,
+  },
+  scarf: {
+    eyes: 'happy',
+    front: `<path class="ac"${NS} d="M22.8 53Q48 59.5 72.5 53.5l1 7Q48 67 22 60z"/><path class="ac"${NS} d="M53 58.5l1.8 16q4 1.5 7.5-.5L61 58z"/><rect class="hl"${NS_THIN} x="51.5" y="55.2" width="9.5" height="7.2" rx="2.4"/>`,
+  },
+  ribbon: {
+    front: `<g transform="translate(61 19.5) rotate(18)"><path class="ac"${NS} d="M0 0C-4-7.5-13.5-6.5-13 1c.5 7 9 5.5 13-1zm0 0C4-7.5 13.5-6.5 13 1c-.5 7-9 5.5-13-1z"/><circle class="hl"${NS_THIN} cx="0" cy=".2" r="3.1"/></g>`,
+  },
+  halo: {
+    eyes: 'happy',
+    front: `<ellipse fill="none" stroke="var(--color-secondary)" stroke-width="2.2"${NS} cx="50" cy="4.5" rx="14.5" ry="4.2" transform="rotate(4 50 4.5)"/>`,
+  },
+  headphones: {
+    front: `<path fill="none" stroke="var(--color-secondary)" stroke-width="2.6"${NS} d="M25 32.5C24 0 73 1 71 34.5"/><rect class="ac"${NS} x="20.5" y="30" width="9.5" height="15.5" rx="4.7" transform="rotate(-6 25 38)"/><rect class="ac"${NS} x="66" y="32" width="9.5" height="15.5" rx="4.7" transform="rotate(5 71 40)"/>`,
+  },
+  // トップページ用
+  beanie: {
+    front: `<g transform="rotate(4 50 22)"><path class="ac"${NS} d="M34 21C34 8 66 8 66 21z"/><rect class="hl"${NS_THIN} x="32.5" y="17.5" width="35" height="6.2" rx="3.1"/><path class="al"${NS_THIN} d="M41.5 18v5.2M50 18v5.2M58.5 18v5.2"/><circle class="ac"${NS_THIN} cx="50" cy="5.5" r="4"/></g>`,
+  },
 };
 
 const ARTICLE_WEAR = {
-  scam: 'sunglasses', ceo: 'tophat', price: 'sweat', satoshi: 'hood', fee: 'cap', value: 'bowtie',
-  hack: 'ninja', crime: 'deerstalker', energy: 'hardhat', ai: 'antenna', ban: 'plaster', tulip: 'tulip',
+  scam: 'sunglasses', ceo: 'tophat', price: 'sweat', satoshi: 'fedora', fee: 'cap', value: 'bowtie',
+  hack: 'ninja', crime: 'deerstalker', energy: 'hardhat', ai: 'visor', ban: 'plaster', tulip: 'tulip',
   reward: 'party', limit: 'mortarboard', infinite: 'sprout', 51: 'horns', quantum: 'glasses',
   money: 'monocle', nation: 'crown', freedom: 'scarf', fair: 'ribbon', death: 'halo', future: 'headphones',
 };
 
 let currentWear = null;
 
-function ghostEyes(style, eyeDx) {
+function ghostEyes(style, eyeDx = 0) {
   const t = `transform="translate(${eyeDx} 0)"`;
-  if (style === 'dot') {
-    return `<g ${t}><circle class="ge" cx="40" cy="37" r="3"/><circle class="ge" cx="55" cy="39" r="3"/></g>`;
-  }
   if (style === 'happy') {
-    return `<g ${t}><path fill="none" stroke="var(--ghost-eye)" stroke-width="2.8" stroke-linecap="round" d="M35.5 38q4.5-6 9 0M50.5 40q4.5-6 9 0"/></g>`;
-  }
-  if (style === 'wide') {
-    return `<g ${t}><ellipse class="ge" cx="40" cy="36" rx="5" ry="6.5" transform="rotate(-10 40 36)"/><ellipse class="ge" cx="55" cy="38" rx="4.8" ry="6.5" transform="rotate(8 55 38)"/><circle fill="var(--ghost)" cx="41.5" cy="33.5" r="1.5"/><circle fill="var(--ghost)" cx="56.5" cy="35.5" r="1.5"/></g>`;
+    return `<g ${t}><path fill="none" stroke="var(--ghost-eye)" stroke-width="2.6" stroke-linecap="round" d="M35.5 38q4.5-5.8 9 0M50.5 40q4.5-5.8 9 0"/></g>`;
   }
   return `<g ${t}><ellipse class="ge" cx="40" cy="37" rx="4" ry="5" transform="rotate(-10 40 37)"/><ellipse class="ge" cx="55" cy="39" rx="3.8" ry="5" transform="rotate(8 55 39)"/></g>`;
+}
+
+// トップページなど scenes.js の外でおばけを描くときに、同じ衣装と目を使えるようにする。
+export function ghostWear(name) {
+  const wear = WEAR[name] ?? {};
+  return { eyes: ghostEyes(wear.eyes), mid: wear.mid ?? '', front: wear.front ?? '' };
 }
 
 function shadow(cx, cy = 101, rx = 20) {
@@ -341,7 +397,6 @@ const SCENES = {
     shadow(58, 101, 22),
     shadow(166, 101, 36),
     ghost(26, 42, 0.62, { look: true }),
-    '<path class="ac" d="M36 42h44l-5-13H41zM28 42h60v5H28z"/>',
     '<rect class="nf" x="128" y="26" width="84" height="66" rx="6"/>',
     '<path class="nl" d="M140 42h42M140 54h56M140 66h46M140 78h32"/>',
     '<path class="al dash" d="M96 76c14-12 22-8 34-18"/>',
