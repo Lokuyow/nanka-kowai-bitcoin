@@ -723,7 +723,7 @@ export default {
   "将来の値上がりを期待して買う人も多い。こうした性質をどれくらい評価するかは人によって分かれる。": "Many also buy hoping the price will rise. How much people value these traits varies from person to person.",
   "「実物がないから無価値」は本当？": "Is \"no physical form = zero value\" true?",
   "「金には実物があるから安心」と思われがちだが、金の需要も材料より「資産として持つため」の買いが大半を占める。": "Gold feels reassuring because you can hold it, yet most gold demand also comes from holding it as an asset rather than industrial use.",
-  "工業・歯科以外は93.5%。宝飾品も資産として買われることが多い。": "Uses outside industry and dentistry total 93.5%. Jewelry is often bought as a store of value too.",
+  "宝飾品も投資と考えると、金の需要の93.4%（60.7%＋32.7%）が投資需要にあたる。": "Counting jewelry as investment demand too, 93.4% (60.7% + 32.7%) of gold demand is investment-driven.",
   "さらに、金は工業の材料でもある。貯蓄用の買いが増えて値上がりすると、材料を使う工場の原価も上がってしまう。": "Gold is also an industrial material. When saving demand pushes up its price, factory material costs rise too.",
   "金でも、高値を受けて銅系材料へ替える動きが出た。": "High gold prices led chipmakers to switch to copper-based alternatives.",
   "ビットコインを資産として買う場合、工場と材料を取り合わずに済む。その役割を金になぞらえて「デジタルゴールド」と呼ぶこともある。": "Buying Bitcoin as an asset doesn't compete with factories for raw material—which is why it is sometimes called \"digital gold.\"",
