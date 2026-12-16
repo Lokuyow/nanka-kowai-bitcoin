@@ -11,6 +11,60 @@ const GHOST_HAND =
 const GHOST_PAW =
   'M30.5 63.5C34 61 38.5 62.5 39 66.5 39.5 70.5 35.5 73 32 72 28.5 71 27.5 66 30.5 63.5Z';
 
+// 各話のおばけに衣装・表情を付け、全話同じ見た目にならないようにする。
+// 座標はおばけ本体（GHOST_BODY）のローカル座標。mid は目の下、front は最前面に描く。
+const NS = ' vector-effect="non-scaling-stroke"';
+const EYE = 'fill="var(--ghost-eye)"';
+const ELINE = `fill="none" stroke="var(--ghost-eye)" stroke-width="2" stroke-linecap="round"${NS}`;
+const WEAR = {
+  sunglasses: { front: `<path ${EYE} d="M32 32h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6zM50 33h14v7a6 6 0 0 1-6 6h-2a6 6 0 0 1-6-6z"/><path ${ELINE} d="M46 35q2-2 4 0M32 33l-6-2"/>` },
+  tophat: { front: `<rect class="ac"${NS} x="40" y="-8" width="26" height="22" rx="2" transform="rotate(-6 53 6)"/><rect class="hl"${NS} x="40.5" y="8" width="25" height="4" transform="rotate(-6 53 10)"/><rect class="ac"${NS} x="32" y="14" width="42" height="5" rx="2.5" transform="rotate(-6 53 16)"/>` },
+  sweat: { eyes: 'wide', front: `<path class="hl"${NS} d="M72 20q5 7 0 10.5q-5-3.5 0-10.5z"/>` },
+  hood: { front: `<path class="ac"${NS} d="M27 44C24 22 38 9 53 10 68 11 75 26 72 46 67 33 60 26 50 26 40 26 32 32 27 44Z"/>` },
+  cap: { front: `<path class="ac"${NS} d="M35 25a18 13 0 0 1 35 0z"/><path class="ac"${NS} d="M68 24q12-1 17 4h-17z"/><circle class="af" cx="52" cy="12.5" r="2"/>` },
+  bowtie: { front: `<path class="ac"${NS} d="M41 55l11 6-11 6zM63 55l-11 6 11 6z"/><circle class="af" cx="52" cy="61" r="3"/>` },
+  ninja: { mid: `<path class="ac"${NS} d="M30 30q22-6 41 0l1 13q-21-5-43 0z"/><path class="ac"${NS} d="M30 33l-12-6 2 8-8 2 18 1"/>` },
+  deerstalker: { eyes: 'dot', front: `<path class="ac"${NS} d="M33 25q2-16 20-16t19 17q-19-6-39-1z"/><path class="ac"${NS} d="M33 25l-7 4 9 0zM72 26l8 3-9 1z"/><path class="nl"${NS} d="M52 9v4"/>` },
+  hardhat: { front: `<path class="ac"${NS} d="M33 26a20 16 0 0 1 39 0z"/><rect class="ac"${NS} x="29" y="24" width="47" height="5" rx="2.5"/><circle class="hl"${NS} cx="52" cy="18" r="4"/>` },
+  antenna: { eyes: 'dot', front: `<path class="al"${NS} d="M53 15l2-12"/><circle class="af" cx="55.5" cy="2" r="3.5"/><path class="al"${NS} d="M62 4q4 3 0 7M48 3q-4 4 0 7"/>` },
+  plaster: { eyes: 'wide', front: `<rect class="nf"${NS} x="50" y="16" width="20" height="7" rx="3" transform="rotate(35 60 19.5)"/><rect class="nf"${NS} x="50" y="16" width="20" height="7" rx="3" transform="rotate(-35 60 19.5)"/>` },
+  tulip: { front: `<path class="nl"${NS} d="M52 14q-1-6 2-11"/><path class="nl"${NS} d="M53 9q5-4 8-1-4 3-8 1z"/><path class="ac"${NS} d="M47-10q2 9 7 9t6-9l-3 3-3-5-3 5z"/>` },
+  party: { front: `<path class="ac"${NS} d="M42 19l11-26 13 27z"/><path class="nl"${NS} d="M46 11l15 1M49 3l9 1"/><circle class="af" cx="53" cy="-8" r="3.5"/>` },
+  mortarboard: { front: `<path class="ac"${NS} d="M40 18v6q13 5 26 0v-6z"/><path class="ac"${NS} d="M29 14l24-9 24 9-24 8z"/><path class="al"${NS} d="M53 13l18 3v11"/><circle class="af" cx="71" cy="28" r="2.5"/>` },
+  sprout: { eyes: 'happy', front: `<path class="nl"${NS} d="M52 14v-10"/><path class="ac"${NS} d="M52 6q-10 2-13-7 10-1 13 7zM52 4q8-8 15-3-7 7-15 3z"/>` },
+  horns: { front: `<path class="ac"${NS} d="M38 22q-8-7-4-17 5 8 10 12z"/><path class="ac"${NS} d="M61 18q6-8 3-17-6 6-8 13z"/>` },
+  glasses: { front: `<circle ${ELINE} cx="40" cy="37" r="7.5"/><circle ${ELINE} cx="55.5" cy="39" r="7.5"/><path ${ELINE} d="M47.5 37.5h0.5M32.5 36l-6-2"/>` },
+  monocle: { front: `<circle fill="none" stroke="var(--color-secondary)" stroke-width="2.2"${NS} cx="55" cy="39" r="7.5"/><path class="al"${NS} d="M61 44q4 10-2 18"/>` },
+  crown: { front: `<path class="ac"${NS} d="M38 21l-3-15 9 7 8-12 8 12 9-7-3 15q-14-4-28 0z"/><circle class="af" cx="44" cy="13" r="1.8"/><circle class="af" cx="52" cy="8" r="2"/><circle class="af" cx="60" cy="13" r="1.8"/>` },
+  scarf: { eyes: 'happy', front: `<path class="ac"${NS} d="M27 54q25 9 47 1l2 8q-25 9-50-1z"/><path class="ac"${NS} d="M33 58l-14 14 8 2 12-12z"/>` },
+  ribbon: { front: `<path class="ac"${NS} d="M62 20l-12-8v14zM62 20l12-10 1 16z"/><circle class="af" cx="62" cy="20" r="3"/>` },
+  halo: { eyes: 'happy', front: `<ellipse fill="none" stroke="var(--color-secondary)" stroke-width="2.5"${NS} cx="52" cy="2" rx="15" ry="4.5"/>` },
+  headphones: { front: `<path fill="none" stroke="var(--ghost-line)" stroke-width="3.5"${NS} d="M27 38Q26 10 52 9 76 10 73 40"/><rect class="ac"${NS} x="21" y="31" width="10" height="16" rx="5"/><rect class="ac"${NS} x="69" y="33" width="10" height="16" rx="5"/>` },
+};
+
+const ARTICLE_WEAR = {
+  scam: 'sunglasses', ceo: 'tophat', price: 'sweat', satoshi: 'hood', fee: 'cap', value: 'bowtie',
+  hack: 'ninja', crime: 'deerstalker', energy: 'hardhat', ai: 'antenna', ban: 'plaster', tulip: 'tulip',
+  reward: 'party', limit: 'mortarboard', infinite: 'sprout', 51: 'horns', quantum: 'glasses',
+  money: 'monocle', nation: 'crown', freedom: 'scarf', fair: 'ribbon', death: 'halo', future: 'headphones',
+};
+
+let currentWear = null;
+
+function ghostEyes(style, eyeDx) {
+  const t = `transform="translate(${eyeDx} 0)"`;
+  if (style === 'dot') {
+    return `<g ${t}><circle class="ge" cx="40" cy="37" r="3"/><circle class="ge" cx="55" cy="39" r="3"/></g>`;
+  }
+  if (style === 'happy') {
+    return `<g ${t}><path fill="none" stroke="var(--ghost-eye)" stroke-width="2.8" stroke-linecap="round" d="M35.5 38q4.5-6 9 0M50.5 40q4.5-6 9 0"/></g>`;
+  }
+  if (style === 'wide') {
+    return `<g ${t}><ellipse class="ge" cx="40" cy="36" rx="5" ry="6.5" transform="rotate(-10 40 36)"/><ellipse class="ge" cx="55" cy="38" rx="4.8" ry="6.5" transform="rotate(8 55 38)"/><circle fill="var(--ghost)" cx="41.5" cy="33.5" r="1.5"/><circle fill="var(--ghost)" cx="56.5" cy="35.5" r="1.5"/></g>`;
+  }
+  return `<g ${t}><ellipse class="ge" cx="40" cy="37" rx="4" ry="5" transform="rotate(-10 40 37)"/><ellipse class="ge" cx="55" cy="39" rx="3.8" ry="5" transform="rotate(8 55 39)"/></g>`;
+}
+
 function shadow(cx, cy = 101, rx = 20) {
   return `<ellipse class="sh" cx="${cx}" cy="${cy}" rx="${rx}" ry="3"/>`;
 }
@@ -26,7 +80,8 @@ function ghost(x, y, s = 0.6, opts = {}) {
     eyeDx = 0,
   } = opts;
   const tx = flip ? `translate(${(x + 108 * s).toFixed(1)} ${y}) scale(${-s} ${s})` : `translate(${x} ${y}) scale(${s})`;
-  const eyes = `<g transform="translate(${eyeDx} 0)"><ellipse class="ge" cx="40" cy="37" rx="4" ry="5" transform="rotate(-10 40 37)"/><ellipse class="ge" cx="55" cy="39" rx="3.8" ry="5" transform="rotate(8 55 39)"/></g>`;
+  const wear = WEAR[opts.wear ?? currentWear] ?? {};
+  const eyes = ghostEyes(opts.eyes ?? wear.eyes, eyeDx);
   let mouthMarkup = '';
   if (mouth === 'o') {
     mouthMarkup = `<path class="ge" transform="translate(${eyeDx} 0)" d="${GHOST_MOUTH}"/>`;
@@ -35,9 +90,9 @@ function ghost(x, y, s = 0.6, opts = {}) {
   } else if (mouth === 'flat') {
     mouthMarkup = `<path fill="none" stroke="var(--ghost-eye)" stroke-width="2.6" stroke-linecap="round" transform="translate(${eyeDx} 0)" d="M44 49h9"/>`;
   }
-  const inner = `<g transform="${tx}"><path class="gb" d="${GHOST_BODY}"/>${
+  const inner = `<g transform="${tx}"><path class="gb" d="${GHOST_BODY}"/>${wear.mid ?? ''}${
     look ? `<g class="look">${eyes}</g>` : eyes
-  }${mouthMarkup}${hand ? `<path class="gb" d="${GHOST_HAND}"/>` : ''}</g>`;
+  }${mouthMarkup}${hand ? `<path class="gb" d="${GHOST_HAND}"/>` : ''}${wear.front ?? ''}</g>`;
   if (!float) return inner;
   return `<g class="float${d2 ? ' d2' : ''}">${inner}</g>`;
 }
@@ -702,5 +757,10 @@ export function renderScene(id) {
   if (!build) {
     throw new Error(`未知の挿絵IDです: ${id}`);
   }
-  return `<svg class="scene" viewBox="0 0 240 110" aria-hidden="true">${build()}</svg>`;
+  currentWear = ARTICLE_WEAR[id.split('-')[0]] ?? null;
+  try {
+    return `<svg class="scene" viewBox="0 0 240 110" aria-hidden="true">${build()}</svg>`;
+  } finally {
+    currentWear = null;
+  }
 }
