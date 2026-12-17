@@ -432,7 +432,7 @@ export default {
   "発行元が刷れる": "issuer can reprint",
   "限定カードの希少さは発行元の判断しだいだが、ビットコインの上限は多数のノードがルールを確かめて守る。": "A limited card stays scarce only as long as its issuer decides; Bitcoin's cap is upheld by many nodes checking the rules.",
   "増えにくい": "grows slowly",
-  "希少かどうかは縦（増やせるか）で決まり、横（分けられるか）とは関係ない。": "Scarcity depends on the row (can it grow?), not the column (divisible?).",
+  "希少かどうかは総量を増やせるかで決まり、分けられるかとは関係ない。": "Scarcity depends on whether supply can grow, not on whether it can be divided.",
   "カードや絵画も、共同で買って持ち分を小口で売る仕組みがある。割れないことは希少さではなく、売り買いのしにくさの理由だ。": "Cards and paintings can also be bought jointly and sold as fractional stakes. Being indivisible makes something harder to trade, not scarcer.",
   "80億人で均等に分けても、1人約0.0026 BTCずつ持てる。それでも総量は増えないので、欲しい人が増えれば1 satoshiの値打ちが上がる方向に働く。": "Split evenly among 8 billion people, everyone could hold about 0.0026 BTC. The total still never grows, so rising demand pushes up the value of each satoshi.",
   "割れないものの方が希少なの？": "Are indivisible things more truly scarce?",
