@@ -108,7 +108,46 @@
 .nuance-card b{font-size:15px;line-height:1.4}
 .nuance-card p{margin:0;font-size:14px;line-height:1.6}
 
+/* 単位の目盛り */
+.unit-ladder{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.unit-ladder li{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr);gap:4px 12px;align-items:center}
+.ul-amt{font-weight:700;font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.ul-amt small{display:block;font-size:11.5px;color:var(--sub);font-weight:600}
+.ul-bar{display:block;height:12px;width:var(--w);min-width:6px;border-radius:6px;background:var(--color-secondary)}
+.ul-dust .ul-bar{background:color-mix(in srgb,var(--color-secondary) 45%,var(--card))}
+.ul-msat .ul-bar{background:repeating-linear-gradient(-45deg,var(--color-secondary),var(--color-secondary) 3px,transparent 3px,transparent 6px);border:1px solid var(--color-secondary)}
+.ul-desc{grid-column:2;font-size:13px;line-height:1.55;color:var(--sub)}
+.ul-desc b{color:var(--ink)}
+.unit-ladder li.ul-floor{display:block;border-top:2px dashed var(--red);padding-top:4px;
+    font-size:12px;font-weight:700;color:var(--red);text-align:right}
+
+/* 割れる × 増やせる の表 */
+.scarce-matrix{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:6px;font-size:13.5px}
+.scarce-matrix caption{text-align:left;font-weight:700;margin-bottom:4px;font-size:14px}
+.scarce-matrix :is(th,td){padding:10px 8px;border-radius:10px;text-align:center;vertical-align:middle;overflow-wrap:anywhere}
+.scarce-matrix thead th{background:var(--bg);font-size:13px}
+.scarce-matrix tbody th{background:var(--bg);font-size:13px}
+:root[data-theme="dark"] .scarce-matrix :is(thead th,tbody th){background:#2a2c31}
+.scarce-matrix .sm-corner{font-size:11.5px;color:var(--sub);line-height:1.4;text-align:left;font-weight:700}
+.sm-corner > span{display:block}
+.sm-corner > span + span{margin-top:4px}
+.sm-scarce :is(th,td){background:color-mix(in srgb,var(--green) 10%,var(--card));border:1.5px solid color-mix(in srgb,var(--green) 45%,transparent)}
+.sm-badge{display:inline-block;margin-top:4px;font-size:11.5px;font-weight:700;padding:1px 9px;border-radius:999px;
+    background:var(--green);color:var(--card)}
+.scarce-matrix .sm-col-head{width:30%}
+.sm-chip{display:inline-block;margin:3px;padding:4px 10px;border-radius:10px;background:var(--card);
+    border:1px solid var(--line);font-weight:700;font-size:13px;line-height:1.35}
+.sm-chip small{display:block;font-size:10.5px;font-weight:600;color:var(--sub)}
+.sm-chip.sm-btc{background:var(--color-secondary-bg);border-color:var(--color-secondary);color:var(--color-secondary)}
+.sm-empty{color:var(--sub);background:var(--bg)}
+:root[data-theme="dark"] .sm-empty{background:#2a2c31}
+
 @media(max-width:520px){
+    .unit-ladder li{grid-template-columns:minmax(0,7em) minmax(0,1fr)}
+    .ul-desc{grid-column:1/-1}
+    .sm-chip{padding:4px 6px;font-size:11.5px;white-space:nowrap}
+    .scarce-matrix{font-size:12px;border-spacing:4px}
+    .scarce-matrix :is(th,td){padding:8px 4px}
     .split-compare{font-size:12px}
     .split-compare :is(th,td){padding:6px 5px}
   }

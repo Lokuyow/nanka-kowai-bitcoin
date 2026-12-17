@@ -40,10 +40,10 @@
     return L('元の 1 / ' + d.toLocaleString(loc) + ' の大きさ', '1 / ' + d.toLocaleString(loc) + ' of the whole');
   }
   function capFor(d){
-    if (d === 1) return L('まだ割っていない状態。1 BTCがまるごと1つ。ボタンやスライダーを動かすと、1 satoshiまで分けられる。', 'Not split yet — one whole bitcoin. Use the buttons or slider to divide it down to one satoshi.');
-    if (d === 100000000) return L('これ以上は割れない。1 satoshiがオンチェーンの最小単位。線も細かすぎて描ききれない。それでも合計は1 BTC。', 'No finer than this on-chain. 1 satoshi is the smallest unit. The lines are too fine to draw. And still, the total is 1 BTC.');
+    if (d === 1) return L('まだ割っていない、まるごと1つの1 BTC。1 satoshiまで分けられる。', 'One whole bitcoin, not split yet. It divides down to 1 satoshi.');
+    if (d === 100000000) return L('1 satoshiはオンチェーンの最小単位で、これ以上は割れない。線は細かすぎて描けないが、合計は1 BTC。', '1 satoshi is the smallest on-chain unit. The lines are too fine to draw, but the total is still 1 BTC.');
     if (d <= 10) return L(d + '切れに割っても、全部合わせれば1 BTCのまま。濃い色が1切れ。', 'Split into ' + d + ' pieces, it still adds up to 1 BTC. The dark slice is one piece.');
-    if (d < 1000) return L('切れ目は増えた。でも全部集めれば1 BTC。増えたのは「枚数の数字」だけ。', 'More cuts. But gather them all and it is 1 BTC. The only thing that grew is "the number of pieces".');
+    if (d < 1000) return L('切れ目は増えても、集めれば1 BTC。増えたのは枚数の数字だけ。', 'More cuts, but together they are still 1 BTC. Only the piece count grew.');
     if (d < 1000000) return L('1切れはどんどん小さくなる。合計は1 BTCから1 satoshiも増えていない。', 'Each piece keeps shrinking. The total has not grown by even 1 satoshi from 1 BTC.');
     return L('satoshi単位の世界。桁が大きく見えるだけで、量は同じ。', 'The world of satoshi units. The digits look bigger — the amount is the same.');
   }
@@ -191,37 +191,37 @@
     var pctStr = sharePct.toFixed(1) + '%';
     if (lastAction === 'init') {
       return L(
-        '2つのボタンを押し比べてみよう。数字が増えても、あなたの取り分が減るかどうかで違いが見える。',
-        'Try both buttons and compare. See which one changes the numbers on paper versus your actual share of the supply.'
+        '2つのボタンを押し比べよう。違いは、数字ではなく取り分が減るかどうかに出る。',
+        'Try both buttons. The difference shows in your share, not in the numbers.'
       );
     }
     if (lastAction === 'split') {
       if (mintCount === 0 && splitPow === MAX_SPLIT_POW) {
         return L(
-          '最小単位 1 satoshi まで分割した。手元の数字は1億倍になったが、全体の数も同じだけ細かくしただけなので取り分は ' + pctStr + ' のまま。',
-          'Divided down to 1 satoshi. Your count is 100M times larger, yet the total split by the same factor, so your share stays ' + pctStr + '.'
+          '1 satoshiまで分割した。手元の数字は1億倍でも、全体も同じだけ細かくなったので取り分は ' + pctStr + ' のまま。',
+          'Divided down to 1 satoshi. Your count is 100M× larger, but so is the total, so your share stays ' + pctStr + '.'
         );
       }
       if (mintCount === 0) {
         return L(
-          '「分割」した。手元も全体も数字が10倍になっただけなので、あなたの取り分は ' + pctStr + ' のまま変わらない。',
-          'Subdivided 10× finer. Both your count and the total grew by 10×, so your share remains ' + pctStr + '.'
+          '手元も全体も数字が10倍になっただけ。取り分は ' + pctStr + ' のまま。',
+          'Your count and the total both grew 10×. Your share stays ' + pctStr + '.'
         );
       }
       return L(
-        '増発されたあとに「分割」しても、薄まった取り分（' + pctStr + '）はそれ以上減りも戻りもしない。割合を変えるのは「増発」だけだ。',
-        'Dividing after minting neither shrinks your diluted share (' + pctStr + ') further nor restores it. Only minting new supply changes your share.'
+        '増発のあとに分割しても、薄まった取り分（' + pctStr + '）は減りも戻りもしない。割合を変えるのは増発だけだ。',
+        'Dividing after minting neither shrinks nor restores your diluted share (' + pctStr + '). Only minting changes it.'
       );
     }
     if (mintCount >= MAX_MINT_COUNT) {
       return L(
-        'さらに4 BTCを「増発」して全体が ' + totalBtc + ' BTC になった。手元の量は同じなのに、あなたの取り分は元の6分の1（' + pctStr + '）まで薄まった。',
-        'Minted another 4 BTC, bringing the total to ' + totalBtc + ' BTC. Your coins stayed the same, diluting your share to one-sixth (' + pctStr + ').'
+        'さらに4 BTC増発して全体は ' + totalBtc + ' BTC。手元は同じなのに、取り分は元の6分の1（' + pctStr + '）まで薄まった。',
+        'Another 4 BTC minted: ' + totalBtc + ' BTC total. Your coins are the same, but your share fell to one-sixth (' + pctStr + ').'
       );
     }
     return L(
-      '新しく4 BTCを「増発」して全体が ' + totalBtc + ' BTC になった。あなたの量は増えていないため、取り分は ' + pctStr + ' に薄まった。',
-      'Minted 4 new BTC, raising total supply to ' + totalBtc + ' BTC. Since you received none, your share was diluted to ' + pctStr + '.'
+      '4 BTC増発して全体は ' + totalBtc + ' BTC。あなたの量は増えないので、取り分は ' + pctStr + ' に薄まった。',
+      '4 BTC minted: ' + totalBtc + ' BTC total. You got none, so your share fell to ' + pctStr + '.'
     );
   }
 

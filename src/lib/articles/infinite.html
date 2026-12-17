@@ -2,13 +2,13 @@
 
   <section class="intro">
     <h2 data-i18n>そう思ってしまう理由</h2>
-    <p class="lede" data-i18n>「1 BTCを1億個に分けられる」と聞くと、いくらでも数を増やせて上限に意味がないように思える。けれど増えているのは数え方の桁だけで、全体の量ではない。</p>
+    <p class="lede" data-i18n>「1 BTCを1億個に分けられる」と聞くと、数をいくらでも増やせて上限は無意味に思える。けれど増えるのは数え方の桁だけで、全体の量ではない。</p>
     <div class="story-art" data-scene="infinite-intro"></div>
   </section>
 
   <section>
     <h2 data-i18n>1 BTCを切り分けたときの合計</h2>
-    <p class="lede" data-i18n>何切れに分けても合計は1ホールのまま。ボタンやスライダーで1 satoshiまで切り分けて確かめよう。</p>
+    <p class="lede" data-i18n>何切れに分けても合計は1ホールのまま。1 satoshiまで切って確かめよう。</p>
     <div class="card">
       <div class="dvbtns" role="group" aria-label="切り分けのプリセット" data-i18n-label>
         <button type="button" data-val="0" class="on" aria-pressed="true" data-i18n>1切れ</button>
@@ -51,13 +51,13 @@
         <div class="dvformula" id="dvFormula">1 BTC × 1 = 1 BTC</div>
         <div class="dvsum"><span data-i18n>合計:</span> <b>1 BTC</b><span data-i18n>（変わらない）</span></div>
       </div>
-      <p class="dvcap" id="dvCap" aria-live="polite">まだ割っていない状態。1 BTCがまるごと1つ。スライダーを右に動かすと、1 satoshiまで分けられる。</p>
+      <p class="dvcap" id="dvCap" aria-live="polite">まだ割っていない、まるごと1つの1 BTC。1 satoshiまで分けられる。</p>
     </div>
   </section>
 
   <section>
     <h2 data-i18n>「分割」と「増発」は何が違う？</h2>
-    <p class="lede" data-i18n>発行上限が壊れるのは、全体が増やされて自分の取り分が薄まるときだ。同じ1 BTCを持って「分割」と「増発」を押し比べてみよう。</p>
+    <p class="lede" data-i18n>上限が壊れるのは、全体が増えて自分の取り分が薄まるときだ。同じ1 BTCで「分割」と「増発」を押し比べよう。</p>
     <div class="card" id="dilCard">
       <p class="dil-lead" data-i18n>スタート：全体 4 BTC のうち、あなたは 1 BTC（25%）を持っている</p>
       <div class="dil-bar-wrap">
@@ -100,7 +100,6 @@
 
   <section>
     <h2 data-i18n>身近なものも、分けても増えない</h2>
-    <p class="lede" data-i18n>単位を細かくしても総量が増えないのは、ビットコインだけの話ではない。</p>
     <div class="card">
       <table class="tbl split-compare">
         <caption data-i18n>細かく分けても総量が変わらない例</caption>
@@ -135,13 +134,13 @@
           </tr>
         </tbody>
       </table>
-      <p class="hint" data-i18n>株の「株式分割」と、新株を出して1株の割合を薄める「増資」が違うように、ビットコインの「分割」と「増発」もまったく別ものだ。</p>
+      <p class="hint" data-i18n>株式分割と、新株で1株の割合を薄める増資が違うように、ビットコインの「分割」と「増発」も別ものだ。</p>
     </div>
   </section>
 
   <section>
     <h2 data-i18n>発行上限をsatoshiで数える</h2>
-    <p class="lede" data-i18n>約2,100万 BTCと約2,100兆 satoshiは同じ量を表す。桁の大きさだけで見誤らないよう、正確な上限と1人あたりの目安も見ておこう。</p>
+    <p class="lede" data-i18n>桁が大きく見えても同じ量だ。正確な上限と1人あたりの目安も見ておこう。</p>
     <div class="story-art" data-scene="infinite-cap"></div>
     <div class="card cap-card">
       <div class="cap-eq">
@@ -158,7 +157,7 @@
         </div>
         <div>
           <dt data-i18n>ぴったり2,100万枚にならない理由</dt>
-          <dd data-i18n>約4年ごとの半減期に1 satoshi未満を切り捨てて計算するため、33回の半減期で新規発行が0になり、2,100万 BTCをわずかに下回る。</dd>
+          <dd data-i18n>約4年ごとの半減期に1 satoshi未満を切り捨てるため、33回目で新規発行が0になり、2,100万 BTCにわずかに届かない。</dd>
         </div>
       </dl>
     </div>
@@ -166,76 +165,73 @@
 
   <section>
     <h2 data-i18n>そもそも無限に割れるの？ なぜ細かく割れる？</h2>
-    <p class="lede" data-i18n>実は、ビットコインは無限に割れるわけではない。最小単位のルールと、細かく割れる設計にされた理由を押さえておこう。</p>
-    <div class="cols nuance-grid">
-      <div class="card nuance-card">
-        <span class="nuance-tag" data-i18n>最小単位のルール</span>
-        <b data-i18n>無限ではなく 1 satoshi まで</b>
-        <p data-i18n>ブロックチェーン上の残高は satoshi の整数で記録される。オンチェーンでは 1 satoshi（0.00000001 BTC）より小さくは分けられない。</p>
-      </div>
-      <div class="card nuance-card">
-        <span class="nuance-tag" data-i18n>実用上の下限</span>
-        <b data-i18n>小さすぎると送金コストが上回る</b>
-        <p data-i18n>数百 satoshi 以下のごく少額は「ダスト」と呼ばれ、送金手数料の方が高くなりやすいため、標準ノードでは中継されない目安がある。</p>
-      </div>
-      <div class="card nuance-card">
-        <span class="nuance-tag" data-i18n>さらに細かくする仕組み</span>
-        <b data-i18n>単位を細かくしても希少性は同じ</b>
-        <p data-i18n>第2層のライトニングネットワークでは内部計算に 1/1,000 satoshi を使う。将来さらに細かい単位が導入されても、総量や取り分の割合は増えない。</p>
-      </div>
-      <div class="card nuance-card">
-        <span class="nuance-tag" data-i18n>設計の理由</span>
-        <b data-i18n>上限を守りながら使い続けるため</b>
-        <p data-i18n>1 BTC 単位でしか扱えないと、値上がりしたときに少額の買い物に使えなくなる。細かく割れることは上限を壊す弱点ではなく、上限を保つための工夫だ。</p>
-      </div>
+    <p class="lede" data-i18n>実は無限には割れない。どこまで割れるかを目盛りで見てみよう。</p>
+    <div class="card">
+      <ol class="unit-ladder" aria-label="ビットコインの単位の目盛り（対数目盛り）" data-i18n-label>
+        <li style="--w:100%">
+          <span class="ul-amt">1 BTC</span>
+          <span class="ul-bar" aria-hidden="true"></span>
+          <span class="ul-desc" data-i18n>1億 satoshi</span>
+        </li>
+        <li class="ul-dust" style="--w:50%">
+          <span class="ul-amt" data-i18n>数百 satoshi 以下</span>
+          <span class="ul-bar" aria-hidden="true"></span>
+          <span class="ul-desc"><b data-i18n>ダスト</b> <span data-i18n>手数料の方が高くなりやすく、標準ノードは中継しない目安がある。</span></span>
+        </li>
+        <li class="ul-sat" style="--w:27%">
+          <span class="ul-amt">1 satoshi<small>0.00000001 BTC</small></span>
+          <span class="ul-bar" aria-hidden="true"></span>
+          <span class="ul-desc"><b data-i18n>オンチェーンの最小単位</b> <span data-i18n>残高は satoshi の整数で記録される。</span></span>
+        </li>
+        <li class="ul-floor" aria-hidden="true"><span data-i18n>オンチェーンではここより小さく分けられない</span></li>
+        <li class="ul-msat" style="--w:4%">
+          <span class="ul-amt">1/1,000 satoshi</span>
+          <span class="ul-bar" aria-hidden="true"></span>
+          <span class="ul-desc" data-i18n>ライトニング（第2層）の内部計算で使う。</span>
+        </li>
+      </ol>
+      <p class="hint" data-i18n>将来さらに細かい単位ができても、総量と取り分の割合は増えない。</p>
+    </div>
+    <div class="card nuance-card">
+      <span class="nuance-tag" data-i18n>設計の理由</span>
+      <p data-i18n>1 BTC単位でしか扱えないと、値上がりしたときに少額の買い物に使えなくなる。細かく割れるのは上限の弱点ではなく、上限を保ったまま使い続けるための工夫だ。</p>
     </div>
   </section>
 
   <section>
     <h2 data-i18n>割れないものの方が希少なの？</h2>
-    <p class="lede" data-i18n>「1枚しかないカードは0.01枚に分けて買えないから本当に希少で、割れるビットコインは見せかけの希少性だ」という声もある。けれど、割れるかどうかと、総量を増やせるかどうかは別の話だ。</p>
+    <p class="lede" data-i18n>「1枚しかないカードは0.01枚に分けて買えないから本当に希少で、割れるビットコインは見せかけの希少性だ」という声もある。けれど、割れるかどうかと総量を増やせるかどうかは別の話だ。</p>
     <div class="card">
-      <table class="tbl split-compare">
+      <table class="scarce-matrix">
+        <colgroup><col class="sm-col-head"><col><col></colgroup>
         <caption data-i18n>割れるかどうかと希少かどうかは別</caption>
-        <colgroup><col class="col-target"><col class="col-way"><col></colgroup>
         <thead>
           <tr>
-            <th scope="col" data-i18n>対象</th>
-            <th scope="col" data-i18n>小さく分けられる？</th>
-            <th scope="col" data-i18n>総量を増やせる？</th>
+            <td class="sm-corner"><span><span aria-hidden="true">→ </span><span data-i18n>小さく分けられる？</span></span><span><span aria-hidden="true">↓ </span><span data-i18n>総量を増やせる？</span></span></td>
+            <th scope="col" data-i18n>分けられない</th>
+            <th scope="col" data-i18n>分けられる</th>
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <th scope="row" data-i18n>限定トレーディングカード</th>
-            <td data-i18n>分けられない（1枚のまま）</td>
-            <td data-i18n>増やせない（同じ版は刷れない）</td>
+          <tr class="sm-scarce">
+            <th scope="row"><span data-i18n>増やせない</span> <span class="sm-badge" data-i18n>希少</span></th>
+            <td><span class="sm-chip" data-i18n>限定カード</span></td>
+            <td><span class="sm-chip"><span data-i18n>金</span><small data-i18n>増えにくい</small></span><span class="sm-chip sm-btc" data-i18n>ビットコイン</span></td>
           </tr>
           <tr>
-            <th scope="row" data-i18n>金（ゴールド）</th>
-            <td data-i18n>グラム単位で分けられる</td>
-            <td data-i18n>増えにくい（採掘量に限りがある）</td>
-          </tr>
-          <tr class="hl-row">
-            <th scope="row" data-i18n>ビットコイン</th>
-            <td data-i18n>1 satoshiまで分けられる</td>
-            <td data-i18n>増やせない（上限は約2,100万 BTC）</td>
+            <th scope="row" data-i18n>増やせる</th>
+            <td class="sm-empty">—</td>
+            <td><span class="sm-chip" data-i18n>法定通貨</span></td>
           </tr>
         </tbody>
       </table>
-      <p class="hint" data-i18n>割れないものでも、値打ちは分けて持てる。1枚しかないカードや絵画を共同で買い、持ち分を小口に分けて売る仕組みもある。割れないことは希少さの理由ではなく、売り買いのしにくさの理由だ。</p>
+      <p class="hint" data-i18n>希少かどうかは縦の位置（総量を増やせるか）で決まり、横の位置（分けられるか）とは関係ない。金も小分けで売り買いされるが、それで希少でないとは言われない。</p>
+      <p class="hint" data-i18n>割れないものでも値打ちは分けて持てる。カードや絵画を共同で買い、持ち分を小口で売る仕組みもある。割れないことは希少さの理由ではなく、売り買いのしにくさの理由だ。</p>
     </div>
-    <div class="cols nuance-grid">
-      <div class="card nuance-card">
-        <span class="nuance-tag" data-i18n>希少性の意味</span>
-        <b data-i18n>総量を増やせないことが希少性</b>
-        <p data-i18n>希少かどうかは、後から総量を増やせるかで決まる。金も小分けにして売り買いされるが、細かく分けられるから希少ではない、とは言われない。</p>
-      </div>
-      <div class="card nuance-card">
-        <span class="nuance-tag" data-i18n>みんなに行き渡ること</span>
-        <b data-i18n>行き渡っても希少さは変わらない</b>
-        <p data-i18n>80億人で均等に分けても、1人あたり約0.0026 BTCずつ持てる。それでも総量は増えないので、欲しい人が増えると1 satoshiあたりの値打ちが上がる方向に働く。誰でも少しずつ持てることと、総量が限られていることは両立する。</p>
-      </div>
+    <div class="card nuance-card">
+      <span class="nuance-tag" data-i18n>みんなに行き渡ること</span>
+      <b data-i18n>行き渡っても希少さは変わらない</b>
+      <p data-i18n>80億人で均等に分けても1人約0.0026 BTCずつ持てる。それでも総量は増えないので、欲しい人が増えると1 satoshiの値打ちが上がる方向に働く。誰でも少しずつ持てることと、総量が限られていることは両立する。</p>
     </div>
   </section>
 
