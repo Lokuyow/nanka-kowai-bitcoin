@@ -119,6 +119,22 @@ test('価格だけの取得では手数料に接続せず、後から手数料�
   expect(urls()).toEqual([coingecko, primaryRates]);
 });
 
+test('手数料だけの取得では価格に接続せず、後から価格を取得するときも手数料を再利用する', async () => {
+  const { load, loadRates, urls } = setup(new Map([
+    [primaryRates, { fastestFee: 12, halfHourFee: 8, hourFee: 4 }],
+    [coingecko, coingeckoBody()],
+  ]));
+
+  await expect(loadRates()).resolves.toEqual({
+    tiers: { fastest: 12, halfHour: 8, hour: 4 },
+    source: 'mempool.space',
+  });
+  expect(urls()).toEqual([primaryRates]);
+
+  await expect(load()).resolves.toMatchObject({ jpy: 12_000_000, rateSource: 'mempool.space' });
+  expect(urls()).toEqual([primaryRates, coingecko]);
+});
+
 test('10分以内に別のページを開いたときは、保存した価格を使い回す', async () => {
   const localStorage = memoryStorage();
   await setup(new Map([[coingecko, coingeckoBody()]]), { localStorage }).loadPrices();

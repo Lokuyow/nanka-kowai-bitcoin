@@ -1,6 +1,7 @@
 /* 実データ取得の共通モジュール（/fee/ /price/ /satoshi/ などが共用）
  * - 各系統はページ内で1回だけ取得し、結果を共有する。価格は10分間保存し、ほかのページでも使い回す。
- * - 価格だけを使うページは loadPrices() で価格のみ取得する。
+ * - 価格だけを使うときは loadPrices()、手数料レートだけを使うときは loadRates() を呼ぶ。
+ *   load() は両方がそろうまで待つので、片方だけの表示には使わない。
  * - 2系統を独立に取得し、それぞれ左から順に試す：
  *     手数料レート（sat/vB）: mempool.space fees/recommended → Blockstream fee-estimates
  *     BTC価格（JPY・USD）   : CoinGecko → CoinLore → mempool.space（btc-fiat-rate.global.js が取得する）
@@ -67,7 +68,7 @@ window.LiveData = (function () {
 
   /* --- BTC価格（JPY・USD） --- */
   async function fetchPrices() {
-    /* 90分より古い保存値は「いまの価格」と呼べないので使わない */
+    /* 取得から90分を過ぎた保存値は「いまの価格」と呼べないので使わない */
     const client = window.BtcFiatRate.createRateClient({ keepMs: 90 * 60 * 1000 });
     const result = await client.getRates(['jpy', 'usd']);
     if (!result) return null;
@@ -101,5 +102,5 @@ window.LiveData = (function () {
     return combinedRequest;
   }
 
-  return { load, loadPrices, showWithCredit, VB };
+  return { load, loadPrices, loadRates, showWithCredit, VB };
 })();

@@ -197,9 +197,10 @@
     if (feeNoteEl) feeNoteEl.setAttribute('data-note-mark', m2);
   }
   document.addEventListener('langchange', render);
-  window.LiveData.load().then(function(d){
-    if (!d || !d.tiers) return; /* レートが取れなければ何も表示しない */
-    state = { rate: d.tiers.halfHour, source: d.rateSource };
+  /* 価格は使わないので、価格の取得は待たない */
+  window.LiveData.loadRates().then(function(rates){
+    if (!rates) return; /* レートが取れなければ何も表示しない */
+    state = { rate: rates.tiers.halfHour, source: rates.source };
     render();
   });
 })();
