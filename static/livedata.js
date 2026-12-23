@@ -1,16 +1,16 @@
 /* 実データ取得の共通モジュール（/fee/ /price/ /satoshi/ などが共用）
- * - 各系統はページ内で1回だけ取得し、結果を共有する。
+ * - 各系統はページ内で1回だけ取得し、結果を共有する。価格は10分間保存し、ほかのページでも使い回す。
  * - 価格だけを使うページは loadPrices() で価格のみ取得する。
- * - 2系統を独立に取得し、それぞれ主系→副系の順に試す：
+ * - 2系統を独立に取得し、それぞれ左から順に試す：
  *     手数料レート（sat/vB）: mempool.space fees/recommended → Blockstream fee-estimates
- *     BTC価格（JPY・USD）   : mempool.space prices          → CoinGecko simple/price
+ *     BTC価格（JPY・USD）   : CoinGecko → CoinLore → mempool.space（btc-fiat-rate.global.js が取得する）
  * - 各取得は5秒タイムアウト。系統ごとに全部失敗したらその系統は null。
  *   両系統とも失敗したら load() は null を返し、各ページは従来の静的表示・
  *   目安計算にフォールバックする（ページは壊れない）。
  * - load() の戻り値: { tiers: {fastest, halfHour, hour} | null,
  *                      rateSource: 'mempool.space' | 'blockstream.info' | null,
  *                      jpy: number | null, usd: number | null,
- *                      priceSource: 'mempool.space' | 'CoinGecko' | null } | null
+ *                      priceCredit: { text, url } | null } | null（価格の出典表示）
  */
 window.LiveData = (function () {
   var VB = 140; /* 普通の送金1回の大きさの目安（vB） */
@@ -66,25 +66,25 @@ window.LiveData = (function () {
   }
 
   /* --- BTC価格（JPY・USD） --- */
-  function pricesFromMempool() {
-    return fetchJson('https://mempool.space/api/v1/prices').then(function (p) {
-      p = p || {};
-      var jpy = num(p.JPY), usd = num(p.USD);
-      if (!jpy && !usd) throw new Error('bad data');
-      return { jpy: jpy, usd: usd, source: 'mempool.space' };
-    });
-  }
-  function pricesFromBackup() {
-    return fetchJson('https://api.coingecko.com/api/v3/simple/price?ids=bitcoin&vs_currencies=jpy,usd').then(function (p) {
-      p = (p && p.bitcoin) || {};
-      var jpy = num(p.jpy), usd = num(p.usd);
-      if (!jpy && !usd) throw new Error('bad data');
-      return { jpy: jpy, usd: usd, source: 'CoinGecko' };
-    });
+  async function fetchPrices() {
+    /* 90分より古い保存値は「いまの価格」と呼べないので使わない */
+    const client = window.BtcFiatRate.createRateClient({ keepMs: 90 * 60 * 1000 });
+    const result = await client.getRates(['jpy', 'usd']);
+    if (!result) return null;
+    return { jpy: result.rates.jpy ?? null, usd: result.rates.usd ?? null, credit: result.source.credit };
   }
   function loadPrices() {
-    pricesRequest ??= pricesFromMempool().catch(pricesFromBackup).catch(() => null);
+    pricesRequest ??= fetchPrices().catch(() => null);
     return pricesRequest;
+  }
+
+  /* 文の途中に価格の出典リンクを入れて表示する。取得元が変わると出典も変わる */
+  function showWithCredit(el, before, credit, after) {
+    const link = document.createElement('a');
+    link.className = 'price-credit';
+    link.href = credit.url;
+    link.textContent = credit.text;
+    el.replaceChildren(before, link, after);
   }
 
   function load() {
@@ -95,11 +95,11 @@ window.LiveData = (function () {
         rateSource: rates?.source ?? null,
         jpy: prices?.jpy ?? null,
         usd: prices?.usd ?? null,
-        priceSource: prices?.source ?? null
+        priceCredit: prices?.credit ?? null
       };
     });
     return combinedRequest;
   }
 
-  return { load, loadPrices, VB };
+  return { load, loadPrices, showWithCredit, VB };
 })();

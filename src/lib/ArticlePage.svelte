@@ -25,6 +25,7 @@
   <link rel="stylesheet" href={BASE_PATH + 'styles/chapter.css'} />
   <link rel="stylesheet" href={BASE_PATH + 'styles/articles/' + article.slug + '.css'} />
   {#if article.liveData}
+    <script defer src={BASE_PATH + 'btc-fiat-rate.global.js'}></script>
     <script defer src={BASE_PATH + 'livedata.js'}></script>
   {/if}
   <script defer src={BASE_PATH + 'scripts/articles/' + article.slug + '.js'}></script>

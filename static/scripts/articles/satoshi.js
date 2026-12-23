@@ -54,14 +54,16 @@
   if (window.LANG === 'en') range.value = 37;   /* 英語モードの初期位置は $100 になる位置 */
   var shown = window.LANG === 'en' ? 100000 : 6667, raf = null;
   var btcJpy = 15000000, btcUsd = 100000;   /* 換算に使う1 BTCの価格（円／ドル）。実データが取れたら差し替える */
-  var livePrice = null;    /* { jpy, usd, source } 実価格（取れた場合のみ） */
+  var livePrice = null;    /* { jpy, usd, credit } 実価格（取れた場合のみ） */
   function renderHint(){
     if (!hintEl) return;
     if (livePrice && (window.LANG === 'en' ? livePrice.usd : livePrice.jpy)) {
       var man = Math.round(livePrice.jpy / 10000).toLocaleString('ja-JP');
-      hintEl.textContent = L(
-        '1 BTC = 約' + man + '万円（実価格・' + livePrice.source + '）で換算。',
-        'Converted using the latest available price of $' + Math.round(livePrice.usd).toLocaleString('en-US') + ' per BTC from ' + livePrice.source + '.');
+      window.LiveData.showWithCredit(hintEl,
+        L('1 BTC = 約' + man + '万円（実価格・',
+          'Converted using the latest available price of $' + Math.round(livePrice.usd).toLocaleString('en-US') + ' per BTC ('),
+        livePrice.credit,
+        L('）で換算。', ').'));
     } else {
       hintEl.textContent = L(
         '1 BTC = 1,500万円で換算（参考価格）。',

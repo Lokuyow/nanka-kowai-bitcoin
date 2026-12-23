@@ -47,6 +47,7 @@ GitHub Actions は PR と `main` への push でテストを実行し、`main` �
 
 次のものは CC0 の対象外で、それぞれの権利者のライセンスに従います。
 
+- ビットコインの価格の取得に使う [btc-fiat-rate](https://github.com/Lokuyow/btc-fiat-rate)（`static/btc-fiat-rate.global.js`）は MIT ライセンスです（Copyright (c) 2026 Lokuyow）。全文は[配布元の LICENSE](https://github.com/Lokuyow/btc-fiat-rate/blob/main/LICENSE) を参照してください。価格データの利用には、取得元（CoinGecko・CoinLore・mempool.space）それぞれの規約が適用されます。
 - サイトタイトルに使う M PLUS 1 Code のサブセット（`static/fonts/m-plus-1-code-title.woff2`）は SIL Open Font License 1.1 で配布しています。著作権表示とライセンス全文は [OFL.txt](static/fonts/OFL.txt) を参照してください。
 - ビルドで生成されるファイル（`build/`）には、Svelte・SvelteKit・Workbox のコードが含まれます。これらは MIT ライセンスです。著作権表示とライセンス全文は、`npm install` 後の `node_modules/svelte/LICENSE.md`、`node_modules/@sveltejs/kit/LICENSE`、`node_modules/workbox-precaching/LICENSE` などを参照してください。
 
