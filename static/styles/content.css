@@ -21,6 +21,8 @@ button:active{transform:scale(.97)}
 .bridge span{display:block}
 .bridge a{display:inline-block;padding:.5em 0;color:var(--color-secondary);font-weight:700;text-underline-offset:.2em}
 main a:not([class]){color:var(--color-secondary);text-decoration-thickness:1px;text-underline-offset:.2em}
+/* CoinGecko の規約が10ポイント（約13.4px）以上を求めている */
+.price-credit{font-size:14px;color:var(--color-secondary);text-decoration-thickness:1px;text-underline-offset:.2em}
 .hint a,.note a{display:inline-block;padding:.45em 0}
 table a{display:inline-block;padding:.5em .4em;margin:-.5em -.4em}
 .lede,.subtitle{text-wrap:pretty}

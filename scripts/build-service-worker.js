@@ -17,7 +17,7 @@ const fonts = files.filter((file) => file.startsWith('fonts/') && file.endsWith(
 const assets = files.filter((file) =>
   file.startsWith('scripts/') || file.startsWith('styles/') || file.startsWith('icons/') ||
   file.startsWith('media/') ||
-  ['i18n.js', 'i18n-en.js', 'livedata.js', 'favicon.svg', 'favicon.ico', 'brand-mark.svg', 'ghost-lost.svg'].includes(file)
+  ['i18n.js', 'i18n-en.js', 'btc-fiat-rate.global.js', 'livedata.js', 'favicon.svg', 'favicon.ico', 'brand-mark.svg', 'ghost-lost.svg'].includes(file)
 );
 const hash = (bytes) => createHash('sha256').update(bytes).digest('hex').slice(0, 16);
 const assetUrls = new Map();

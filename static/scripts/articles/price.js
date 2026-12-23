@@ -16,7 +16,7 @@ var el = document.getElementById('nowPrice');
   var cur = window.LANG === 'en' ? 'usd' : 'jpy';
   var price, TICK, asks, bids;
   var liveRates = null;  // {jpy, usd} 実価格（取れた場合のみ）
-  var liveSource = null; // 価格の出典表示名
+  var liveCredit = null; // 価格の出典表示 { text, url }
   // 刻み幅は価格水準に対して相対的に決める（価格の約1/1500を、1・2・5×10^n の
   // きりのよい値に丸める）。円でもドルでも同じ感覚の動きになる。
   function niceTick(p){
@@ -74,9 +74,9 @@ var el = document.getElementById('nowPrice');
     unitEl.textContent = liveRates ? base : base + L('（イメージ）', ' (illustrative)');
   }
   function renderNote(){
-    if (liveRates && liveSource) {
-      noteEl.textContent = L('出発点はいまの実価格（' + liveSource + '）',
-                             'Starts at the current real price (' + liveSource + ')');
+    if (liveRates && liveCredit) {
+      window.LiveData.showWithCredit(noteEl,
+        L('出発点はいまの実価格（', 'Starts at the current real price ('), liveCredit, L('）', ')'));
       noteEl.hidden = false;
     } else {
       noteEl.hidden = true;
@@ -165,7 +165,7 @@ var el = document.getElementById('nowPrice');
         jpy: d.jpy || Math.round(d.usd * EXAMPLE.jpy / EXAMPLE.usd),
         usd: d.usd || Math.round(d.jpy * EXAMPLE.usd / EXAMPLE.jpy)
       };
-      liveSource = d.source;
+      liveCredit = d.credit;
       buildBook(liveRates[cur]);
       el.textContent = fmtPrice(price);
       renderUnit();

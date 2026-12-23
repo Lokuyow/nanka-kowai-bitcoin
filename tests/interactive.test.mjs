@@ -115,12 +115,47 @@ test('図解: スライダーの塗りが初期値・キー操作・項目の切
   }
 });
 
+test('図解: 手数料の目安は価格を待たずに表示し、価格の出典は使った取得元に合わせる', async () => {
+  const live = await newContext(browser);
+  try {
+    let answerPrice;
+    const priceAnswered = new Promise((resolve) => { answerPrice = resolve; });
+    await live.route('https://mempool.space/api/v1/fees/recommended', (route) =>
+      route.fulfill({ json: { fastestFee: 12, halfHourFee: 8, hourFee: 4 } }));
+    await live.route('https://api.coingecko.com/api/v3/simple/price?**', async (route) => {
+      await priceAnswered;
+      await route.fulfill({ status: 429, json: {} });
+    });
+    await live.route('https://api.coinlore.net/api/v2/price/?**', (route) =>
+      route.fulfill({ json: {
+        data: { 90: { prices: { JPY: '12100000.00', USD: '80500.00' } } },
+        meta: { synced_at: new Date().toISOString() },
+      } }));
+
+    const { page, errors } = await openPage(live, server.base + 'fee/');
+    await page.locator('#liveFeeLine').waitFor({ state: 'visible', timeout: 3000 });
+    assert.equal(await page.locator('#feeNote a').count(), 0, 'まだ価格を待っていること');
+
+    answerPrice();
+    const credit = page.locator('#feeNote a');
+    await credit.waitFor();
+    assert.equal(await credit.textContent(), 'Data provided by CoinLore');
+    assert.equal(await credit.getAttribute('href'), 'https://www.coinlore.com/');
+    await page.locator('.lang-toggle').click();
+    await page.locator('html[lang="en"]').waitFor();
+    assert.match(await page.locator('#feeNote').textContent(), /mempool\.space \/ Data provided by CoinLore/);
+    assert.deepEqual(errors, []);
+  } finally {
+    await live.close();
+  }
+});
+
 test('図解: 実価格から買える量を計算し、1 BTCとの大小に合った説明を表示する', async () => {
   const page = await context.newPage();
   try {
     let jpy;
-    await page.route('https://mempool.space/api/v1/prices', (route) =>
-      route.fulfill({ json: { JPY: jpy, USD: jpy / 200 } }));
+    await page.route('https://api.coingecko.com/api/v3/simple/price?**', (route) =>
+      route.fulfill({ json: { bitcoin: { jpy, usd: jpy / 200, last_updated_at: Math.floor(Date.now() / 1000) } } }));
     for (const [price, btc, share, messageJa, messageEn] of [
       [9_580_000, '0.10438413', '10.44%', /ビットコインの一部を買える/, /buys a fraction of a bitcoin/],
       [1_000_000, '1.00000000', '100%', /ちょうど1 BTC/, /exactly 1 BTC/],
@@ -128,7 +163,11 @@ test('図解: 実価格から買える量を計算し、1 BTCとの大小に合�
     ]) {
       jpy = price;
       await page.goto(server.base + 'satoshi/');
-      await page.waitForFunction(() => document.getElementById('satHint').textContent.includes('mempool.space'));
+      // 前の価格が10分間保存されるので、消してから読み込み直す
+      await page.evaluate(() => localStorage.removeItem('btcFiatRate'));
+      await page.reload();
+      await page.waitForFunction(() => document.getElementById('satHint').textContent.includes('CoinGecko'));
+      assert.equal(await page.locator('#satHint a').getAttribute('href'), 'https://www.coingecko.com/en/api/');
       await page.locator('#yenRange').press('End');
       assert.equal(await page.locator('#satBtc').textContent(), '＝ ' + btc + ' BTC');
       assert.equal(await page.locator('#satShare').textContent(), share);
